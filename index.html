@@ -1,0 +1,2343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Multiverse OS v5.2 — Console Interdimensional</title>
+
+  <!-- iOS Safari PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Multiverse OS" />
+  <meta name="theme-color" content="#070b14" />
+
+  <!-- Inline SVG Portal Icons -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23070b14'/%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23d9ff66'/%3E%3Cstop offset='45%25' stop-color='%2339ff14'/%3E%3Cstop offset='85%25' stop-color='%230d7a2b'/%3E%3Cstop offset='100%25' stop-color='%23070b14' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='64' cy='64' r='52' fill='url(%23g)'/%3E%3Cpath d='M64 24c22 0 40 18 40 40s-18 40-40 40c-16 0-28-12-28-28 0-12 10-22 22-22 9 0 16 7 16 16 0 6-5 10-10 10' fill='none' stroke='%23070b14' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='64' r='6' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23070b14'/%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23e8ff8a'/%3E%3Cstop offset='45%25' stop-color='%2339ff14'/%3E%3Cstop offset='88%25' stop-color='%230a6e24'/%3E%3Cstop offset='100%25' stop-color='%23070b14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='90' cy='90' r='70' fill='url(%23g)'/%3E%3Cpath d='M90 36c30 0 54 24 54 54s-24 54-54 54c-22 0-38-16-38-38 0-16 13-30 30-30 12 0 22 10 22 22 0 8-6 14-14 14' fill='none' stroke='%23070b14' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='90' r='8' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS & Inter Font -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            space: '#070b14',
+            panel: '#0d1424',
+            meeseeks: '#38bdf8',
+            galaxy: '#a855f7'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --accent: #39ff14;
+      --accent2: #10b981;
+      --accent-glow: rgba(57, 255, 20, 0.25);
+      --bg-glow-1: rgba(57, 255, 20, 0.1);
+      --bg-glow-2: rgba(16, 185, 129, 0.08);
+    }
+
+    body {
+      background-color: #070b14;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--bg-glow-1) 0%, transparent 40%),
+        radial-gradient(circle at 88% 16%, var(--bg-glow-2) 0%, transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(168, 85, 247, 0.08) 0%, transparent 48%);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: calc(82px + var(--safe-bottom));
+    }
+
+    .safe-header { padding-top: calc(8px + var(--safe-top)); }
+    .safe-nav { padding-bottom: calc(6px + var(--safe-bottom)); }
+    .glow-accent { box-shadow: 0 0 20px var(--accent-glow), inset 0 0 12px rgba(255,255,255,0.03); }
+    .glow-danger { box-shadow: 0 0 22px rgba(244, 63, 94, 0.35), inset 0 0 12px rgba(244, 63, 94, 0.1); }
+
+    /* Permanent Dimension Card Frames */
+    .frame-c137 {
+      border: 2px solid #39ff14 !important;
+      box-shadow: 0 0 15px rgba(57, 255, 20, 0.24), inset 0 0 14px rgba(16, 185, 129, 0.14);
+      background: linear-gradient(145deg, rgba(57,255,20,0.08), rgba(7,11,20,0.96) 55%, rgba(16,185,129,0.08));
+    }
+    .frame-cronenberg {
+      border: 2px solid #e879f9 !important;
+      border-radius: 1.3rem 0.8rem 1.3rem 0.8rem !important;
+      box-shadow: 0 0 18px rgba(232, 121, 249, 0.3), inset 0 0 16px rgba(163, 230, 53, 0.15);
+      background: radial-gradient(circle at 90% 10%, rgba(232,121,249,0.16), transparent 50%), linear-gradient(145deg, #170924, #070b14);
+    }
+    .frame-espiga {
+      border: 2px solid #facc15 !important;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.28), inset 0 0 14px rgba(234, 88, 12, 0.16);
+      background: repeating-linear-gradient(45deg, rgba(250,204,21,0.05) 0px, rgba(250,204,21,0.05) 6px, transparent 6px, transparent 12px), linear-gradient(145deg, #1c1305, #070b14);
+    }
+    .frame-microverso {
+      border: 2px solid #22d3ee !important;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.3), inset 0 0 14px rgba(37, 99, 235, 0.2);
+      background: linear-gradient(rgba(34,211,238,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.06) 1px, transparent 1px), linear-gradient(145deg, #061529, #070b14);
+      background-size: 16px 16px, 16px 16px, 100% 100%;
+    }
+    .frame-cidadela {
+      border: 2px solid #fbbf24 !important;
+      outline: 1px solid rgba(99, 102, 241, 0.55);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.28), inset 0 0 16px rgba(79, 70, 229, 0.2);
+      background: linear-gradient(135deg, rgba(79,70,229,0.18), #091024 50%, rgba(251,191,36,0.14));
+    }
+    .frame-espelho9 {
+      border: 2px solid #fb7185 !important;
+      box-shadow: -3px 0 12px rgba(251, 113, 133, 0.32), 3px 0 12px rgba(139, 92, 246, 0.34), inset 0 0 14px rgba(139, 92, 246, 0.16);
+      background: linear-gradient(145deg, rgba(251,113,133,0.12), #070b14 50%, rgba(139,92,246,0.14));
+    }
+
+    @keyframes scanLaser { 0%,100%{top:0%;opacity:.85} 50%{top:94%;opacity:1} }
+    .animate-laser { animation: scanLaser 1.15s ease-in-out infinite; }
+    @keyframes floatSoft { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+    .animate-float { animation: floatSoft 2.2s ease-in-out infinite; }
+    @keyframes shakeStress {
+      0%,100%{transform:translate(0,0) rotate(0)}
+      25%{transform:translate(-3px,1px) rotate(-3deg)}
+      50%{transform:translate(3px,-1px) rotate(3deg)}
+      75%{transform:translate(-2px,-1px) rotate(-2deg)}
+    }
+    .animate-shake { animation: shakeStress 0.2s linear infinite; }
+    @keyframes hitFlash {
+      0%{transform:translateX(0);filter:brightness(1)}
+      25%{transform:translateX(-8px);filter:brightness(2)}
+      50%{transform:translateX(8px);filter:brightness(1.5)}
+      100%{transform:translateX(0);filter:brightness(1)}
+    }
+    .animate-hit { animation: hitFlash 0.35s ease-out; }
+    @keyframes poofSmoke {
+      0%{transform:scale(.3);opacity:1}
+      55%{transform:scale(1.3);opacity:.95}
+      100%{transform:scale(1.9);opacity:0}
+    }
+    .animate-poof { animation: poofSmoke 0.6s ease-out forwards; }
+    @keyframes portalFlash {
+      0%{opacity:0;transform:scale(0.2)}
+      40%{opacity:0.95;transform:scale(1.4)}
+      100%{opacity:0;transform:scale(2.5)}
+    }
+    .animate-portal-flash { animation: portalFlash 0.7s ease-out forwards; }
+    @keyframes slideInToast {
+      0%{transform:translateX(115%);opacity:0}
+      100%{transform:translateX(0);opacity:1}
+    }
+    .toast-enter { animation: slideInToast 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .map-fullscreen {
+      position: fixed !important; inset: 0 !important; z-index: 60 !important;
+      height: 100dvh !important; width: 100vw !important; border-radius: 0 !important; border: none !important;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #070b14; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Portal Dimension Switch Flash Overlay -->
+  <div id="portal-flash-overlay" class="hidden fixed inset-0 z-[95] pointer-events-none flex items-center justify-center">
+    <div id="portal-flash-circle" class="w-64 h-64 rounded-full blur-md"></div>
+  </div>
+
+  <!-- ==================== FIXED 3-ROW IPHONE HEADER (v5.1) ==================== -->
+  <header class="sticky top-0 z-40 bg-space/95 backdrop-blur-md border-b border-slate-800/90 px-3.5 sm:px-5 pb-2.5 safe-header">
+    <div class="max-w-5xl mx-auto space-y-2">
+      <!-- Row 1: Portal Logo + Full "MULTIVERSE OS" + "v5.1" + Full Rank -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shrink-0" style="background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 0 14px var(--accent-glow);">
+          <svg class="w-6 h-6 text-space" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3a6 6 0 0 1 6 6c0 4-6 6-6 12" />
+            <path d="M12 21a6 6 0 0 1-6-6c0-4 6-6 6-12" />
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-black tracking-tight text-white leading-none whitespace-nowrap">
+              MULTIVERSE <span style="color:var(--accent)">OS</span>
+            </h1>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 font-black leading-none" style="color:var(--accent2)">v5.2</span>
+          </div>
+          <p class="text-[11px] text-slate-300 font-semibold mt-1 leading-tight" id="hud-subtitle">Estagiário da Garagem • C-137</p>
+        </div>
+      </div>
+
+      <!-- Row 2: Dimension Selector Pill (Left) + 5 Circular Icon Buttons (Right) -->
+      <div class="flex items-center justify-between gap-2">
+        <button id="btn-open-dimensions" type="button"
+          class="px-3 py-1.5 rounded-xl bg-slate-900/95 border text-xs font-black flex items-center gap-1.5 transition active:scale-95 shrink-0"
+          style="border-color: var(--accent); color: var(--accent); box-shadow: 0 0 10px var(--accent-glow);">
+          <span>🌀</span>
+          <span id="hud-dim-code">C-137</span>
+          <span class="text-[10px] opacity-80">▾</span>
+        </button>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-toggle-sfx" type="button" title="Efeitos Sonoros" class="w-[34px] h-[34px] rounded-full bg-slate-800/90 border border-slate-700 flex items-center justify-center text-xs active:scale-90"><span id="sfx-icon">🔊</span></button>
+          <button id="btn-toggle-voice" type="button" title="Voz (TTS)" class="w-[34px] h-[34px] rounded-full bg-slate-800/90 border border-slate-700 flex items-center justify-center text-xs active:scale-90"><span id="voice-icon">🗣️</span></button>
+          <button id="btn-header-notif" type="button" title="Notificações" class="w-[34px] h-[34px] rounded-full bg-slate-800/90 border border-slate-700 flex items-center justify-center text-xs active:scale-90">🔔</button>
+          <button id="btn-open-backup" type="button" title="Cofre de Backup" class="w-[34px] h-[34px] rounded-full bg-slate-800/90 border border-slate-700 flex items-center justify-center text-xs active:scale-90">💾</button>
+          <button id="btn-open-reset" type="button" title="Resetar Progresso" class="w-[34px] h-[34px] rounded-full bg-slate-800/90 border border-slate-700 hover:border-rose-500 flex items-center justify-center text-xs active:scale-90">🗑️</button>
+        </div>
+      </div>
+
+      <!-- Row 3: Level / XP + Active Dimension Bonus + Neon XP Bar -->
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px]">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="font-black" style="color:var(--accent)" id="hud-level">Nível 1</span>
+            <span class="text-slate-500">•</span>
+            <span class="text-slate-300 font-semibold" id="hud-xp">0 / 500 XP</span>
+          </div>
+          <span id="hud-dim-bonus" class="text-[10px] font-bold text-slate-300">+10% XP geral</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-800/90 rounded-full overflow-hidden">
+          <div id="hud-xp-bar" class="h-full transition-all duration-500" style="width:0%; background: linear-gradient(90deg, var(--accent), var(--accent2));"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-5 pt-4 pb-6">
+
+    <!-- ==================== TAB 1: SCANNER ==================== -->
+    <section id="tab-scanner" class="space-y-4">
+      <div class="bg-panel/90 border border-slate-800 rounded-2xl p-4 glow-accent">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-white">⚡ Scanner Interdimensional</h2>
+            <p class="text-xs text-slate-400">Cada carta grava a <strong>moldura permanente</strong> da dimensão atual!</p>
+          </div>
+          <span id="ai-status-pill" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-800 text-slate-300 border border-slate-700">
+            🧠 IA: Sob Demanda
+          </span>
+        </div>
+
+        <div class="relative w-full h-44 sm:h-52 rounded-2xl bg-space/90 border border-dashed border-slate-700 flex items-center justify-center overflow-hidden mb-3">
+          <img id="scanner-preview-img" src="" alt="Preview" class="hidden w-full h-full object-contain bg-black/50" />
+          <div id="scanner-preview-placeholder" class="text-center px-4">
+            <div class="text-4xl mb-1">📸</div>
+            <p class="text-xs text-slate-300 font-semibold">Tire uma foto ou escolha da galeria</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Reconhece gatos, cachorros, carros, máscaras, comida e objetos</p>
+          </div>
+          <div id="scanner-laser-overlay" class="hidden absolute inset-0 bg-black/45 backdrop-blur-[1px] z-10">
+            <div class="absolute left-0 right-0 h-1 animate-laser" style="background:var(--accent); box-shadow:0 0 18px var(--accent);"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="px-3.5 py-1.5 rounded-xl bg-space/95 border text-xs font-black uppercase" style="border-color:var(--accent); color:var(--accent);">Escaneando...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
+          <label class="cursor-pointer py-2.5 px-3 rounded-xl text-space font-black text-xs text-center active:scale-95 flex items-center justify-center gap-1" style="background:linear-gradient(90deg,var(--accent),var(--accent2));">
+            📷 Câmera
+            <input id="input-camera" type="file" accept="image/*" capture="environment" class="hidden" />
+          </label>
+          <label class="cursor-pointer py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-extrabold text-xs text-center active:scale-95 flex items-center justify-center gap-1">
+            🖼️ Galeria
+            <input id="input-gallery" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="btn-demo-scan" type="button" class="col-span-2 sm:col-span-1 py-2.5 px-3 rounded-xl bg-galaxy/20 border border-galaxy/50 text-purple-200 font-extrabold text-xs active:scale-95">
+            🎲 Escanear Teste (Demo)
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="input-custom-name" type="text" maxlength="60" placeholder="Digite um objeto (opcional — vazio usa IA na foto)"
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-space border border-slate-700 focus:outline-none text-xs text-white placeholder-slate-500" />
+          <button id="btn-run-scan" type="button" class="py-2.5 px-4 rounded-xl bg-slate-100 text-space font-black text-xs active:scale-95">
+            🔍 Escanear Agora
+          </button>
+        </div>
+
+        <div id="scanner-result-container" class="hidden mt-4">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">✨ Última Carta Descoberta</div>
+          <div id="scanner-result-card"></div>
+        </div>
+      </div>
+
+      <!-- Enciclopédia -->
+      <div class="bg-panel/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-black text-white">📚 Enciclopédia do Multiverso</h3>
+            <p class="text-xs text-slate-400"><span id="encyclopedia-count" class="font-bold" style="color:var(--accent)">0</span> cartas catalogadas</p>
+          </div>
+          <input id="search-encyclopedia" type="text" placeholder="Buscar carta..." class="w-full sm:w-44 px-3 py-1.5 rounded-xl bg-space border border-slate-700 text-xs text-white focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="filter-rarity" class="px-2.5 py-1.5 rounded-xl bg-space border border-slate-700 text-xs text-slate-200">
+            <option value="Todas">Raridade: Todas</option>
+            <option value="Comum">Comum</option>
+            <option value="Incomum">Incomum</option>
+            <option value="Raro">Raro</option>
+            <option value="Épico">Épico</option>
+            <option value="Nível Cidadela">Nível Cidadela</option>
+            <option value="Mítico Ômega">Mítico Ômega</option>
+          </select>
+          <select id="filter-dim" class="px-2.5 py-1.5 rounded-xl bg-space border border-slate-700 text-xs text-slate-200">
+            <option value="Todas">Dimensão: Todas</option>
+            <option value="c137">Dimensão C-137</option>
+            <option value="cronenberg">Cronenberg</option>
+            <option value="espiga">Planeta da Espiga</option>
+            <option value="microverso">Microverso</option>
+            <option value="cidadela">Cidadela</option>
+            <option value="espelho9">Espelho-9</option>
+          </select>
+        </div>
+        <div id="encyclopedia-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MEESEEKS ==================== -->
+    <section id="tab-meeseeks" class="hidden space-y-4">
+      <div class="bg-panel/95 border rounded-2xl p-3 flex items-center justify-between gap-2" style="border-color: var(--accent);">
+        <div class="min-w-0">
+          <div class="text-[10px] font-black uppercase" style="color:var(--accent)">🌡️ Clima Dimensional dos Meeseeks</div>
+          <div id="meeseeks-climate-text" class="text-xs text-slate-200 font-semibold mt-0.5">Clima estável em C-137.</div>
+        </div>
+        <button id="btn-test-meeseeks-voice" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-[11px] font-bold active:scale-95 shrink-0">🗣️ Testar Voz</button>
+      </div>
+
+      <div class="bg-gradient-to-br from-sky-950/90 via-panel to-slate-900 border-2 border-meeseeks/50 rounded-2xl p-4">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-b from-sky-400 to-blue-600 border-2 border-cyan-200/70 flex items-center justify-center shrink-0">
+              <div class="w-5 h-5 rounded-full bg-white border-4 border-sky-200"></div>
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-black text-white">🟦 Caixa de <span class="text-meeseeks">Meeseeks</span></h2>
+              <p class="text-xs text-slate-300">Conclua antes do Nível 3 de estresse para ganhar XP!</p>
+            </div>
+          </div>
+          <div class="px-3 py-1 rounded-xl bg-meeseeks/15 border border-meeseeks/40 text-center">
+            <div class="text-[9px] uppercase font-extrabold text-meeseeks">Satisfeitos</div>
+            <div id="meeseeks-satisfied-count" class="text-lg font-black text-white">0</div>
+          </div>
+        </div>
+
+        <form id="form-meeseeks" class="bg-space/80 border border-slate-800 rounded-2xl p-3 space-y-2.5">
+          <input id="input-task-title" type="text" required maxlength="80" placeholder="O que você precisa fazer? (ex: Estudar, Beber água...)"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-meeseeks focus:outline-none text-sm text-white placeholder-slate-500" />
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-min="5" class="time-preset px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300">5m</button>
+            <button type="button" data-min="15" class="time-preset px-2.5 py-1.5 rounded-lg bg-meeseeks text-space border border-meeseeks text-xs font-black">15m</button>
+            <button type="button" data-min="30" class="time-preset px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300">30m</button>
+            <button type="button" data-min="60" class="time-preset px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300">1h</button>
+            <input id="input-custom-min" type="number" min="1" max="1440" placeholder="Custom (min)" class="w-28 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-meeseeks to-cyan-400 text-space font-black text-sm active:scale-95">
+            🔘 Invocar Sr. Meeseeks!
+          </button>
+        </form>
+      </div>
+
+      <div id="meeseeks-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== TAB 3: PORTAL MAP ==================== -->
+    <section id="tab-portal" class="hidden space-y-3">
+      <div class="bg-panel/90 border border-slate-800 rounded-2xl p-3.5 glow-accent">
+        <div class="grid grid-cols-3 gap-2 mb-2.5 text-center">
+          <div class="bg-space/85 border border-slate-800 rounded-xl p-2">
+            <div class="text-[10px] uppercase text-slate-400 font-bold">Explorado</div>
+            <div id="map-explored-pct" class="text-sm font-black" style="color:var(--accent)">0.0%</div>
+          </div>
+          <div class="bg-space/85 border border-slate-800 rounded-xl p-2">
+            <div class="text-[10px] uppercase text-slate-400 font-bold">Setor</div>
+            <div id="map-sector-name" class="text-xs font-black truncate" style="color:var(--accent2)">Subúrbio C-137</div>
+          </div>
+          <div class="bg-space/85 border border-slate-800 rounded-xl p-2">
+            <div class="text-[10px] uppercase text-slate-400 font-bold">Fenda Próx.</div>
+            <div id="map-nearest-dist" class="text-sm font-black text-amber-300">--m</div>
+          </div>
+        </div>
+
+        <div id="gps-status-banner" class="hidden mb-2.5 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs font-semibold"></div>
+
+        <div id="portal-map-wrapper" class="relative w-full h-[430px] sm:h-[500px] rounded-2xl overflow-hidden border-2 bg-space" style="border-color: var(--accent);">
+          <canvas id="portal-canvas" class="w-full h-full block cursor-crosshair touch-none"></canvas>
+
+          <div class="absolute top-2.5 left-2.5 z-20 flex flex-col gap-1 pointer-events-none">
+            <div class="px-2.5 py-1.5 rounded-xl bg-space/85 backdrop-blur-md border border-slate-700 text-[11px] font-extrabold text-white flex items-center gap-1.5">
+              <span id="compass-arrow" class="inline-block text-sm transition-transform" style="color:var(--accent)">➤</span>
+              <span id="compass-label">Fenda: --m</span>
+            </div>
+            <div class="px-2 py-1 rounded-lg bg-space/80 border border-slate-800 text-[10px] font-bold text-slate-300">
+              🟢 Relíquia • 🟡 Personagem
+            </div>
+          </div>
+
+          <div class="absolute top-2.5 right-2.5 z-20 flex flex-col gap-1.5">
+            <button id="btn-toggle-fullscreen" type="button" class="px-2.5 py-1.5 rounded-xl text-space font-black text-[11px] shadow active:scale-95" style="background:var(--accent)">
+              ⛶ Tela Cheia
+            </button>
+            <div class="flex items-center justify-center gap-1 bg-space/85 border border-slate-700 rounded-xl p-1">
+              <button id="btn-zoom-out" type="button" class="w-6 h-6 rounded bg-slate-800 text-white font-black text-xs">−</button>
+              <span id="zoom-label" class="text-[10px] font-extrabold px-1" style="color:var(--accent2)">1.0x</span>
+              <button id="btn-zoom-in" type="button" class="w-6 h-6 rounded bg-slate-800 text-white font-black text-xs">+</button>
+            </div>
+            <button id="btn-radar-pulse" type="button" class="px-2.5 py-1.5 rounded-xl bg-galaxy/35 border border-galaxy/60 text-purple-100 text-[11px] font-extrabold active:scale-95">
+              📡 Pulso
+            </button>
+            <button id="btn-track-char" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-500/25 border border-amber-400/70 text-amber-200 text-[11px] font-extrabold active:scale-95">
+              🌟 Rastrear Personagem
+            </button>
+          </div>
+
+          <div class="absolute bottom-2.5 left-2.5 z-20 flex rounded-xl bg-space/90 p-1 border border-slate-700">
+            <button id="btn-mode-sim" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-black text-space" style="background:var(--accent)">🎮 Simulação</button>
+            <button id="btn-mode-gps" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-300">📡 GPS Real</button>
+          </div>
+
+          <div id="floating-dpad" class="absolute bottom-2.5 right-2.5 z-20 grid grid-cols-3 gap-1 w-24 bg-space/80 p-1.5 rounded-2xl border border-slate-700">
+            <div></div><button type="button" data-dir="up" class="dpad-btn h-7 rounded bg-slate-800 text-white text-xs">▲</button><div></div>
+            <button type="button" data-dir="left" class="dpad-btn h-7 rounded bg-slate-800 text-white text-xs">◀</button>
+            <button type="button" data-dir="down" class="dpad-btn h-7 rounded bg-slate-800 text-white text-xs">▼</button>
+            <button type="button" data-dir="right" class="dpad-btn h-7 rounded bg-slate-800 text-white text-xs">▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: GARAGEM ==================== -->
+    <section id="tab-garage" class="hidden space-y-4">
+      <div class="grid grid-cols-3 gap-1.5 bg-panel/90 p-1.5 rounded-2xl border border-slate-800">
+        <button type="button" data-gsub="fusion" class="gsub-btn py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black text-space" style="background:var(--accent)">🔧 Fusão</button>
+        <button type="button" data-gsub="album" class="gsub-btn py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-slate-300">🏆 Relíquias (<span id="garage-relic-count">0</span>/36)</button>
+        <button type="button" data-gsub="chars" class="gsub-btn py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-slate-300">👾 Elenco (<span id="garage-char-count">1</span>/20)</button>
+      </div>
+
+      <div id="garage-sub-fusion" class="space-y-4">
+        <div class="bg-panel/90 border border-slate-800 rounded-2xl p-4 glow-accent space-y-3">
+          <div>
+            <h2 class="text-base font-black text-white">⚗️ Fusão de Cartas (Invenção Absurda)</h2>
+            <p class="text-xs text-slate-400">Combine 2 cartas — a invenção ganha status turbinados e a <strong>moldura permanente</strong> da dimensão atual!</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div id="fusion-slot-1" onclick="openCardPickerModal(1)" class="cursor-pointer min-h-[104px] rounded-2xl bg-space/90 border-2 border-dashed border-slate-700 p-3 flex flex-col items-center justify-center text-center">
+              <span class="text-2xl mb-1">➕</span><span class="text-xs font-bold text-slate-400">Selecionar Carta 1</span>
+            </div>
+            <div id="fusion-slot-2" onclick="openCardPickerModal(2)" class="cursor-pointer min-h-[104px] rounded-2xl bg-space/90 border-2 border-dashed border-slate-700 p-3 flex flex-col items-center justify-center text-center">
+              <span class="text-2xl mb-1">➕</span><span class="text-xs font-bold text-slate-400">Selecionar Carta 2</span>
+            </div>
+          </div>
+          <button id="btn-fuse-cards" type="button" class="w-full py-3 rounded-xl font-black text-xs sm:text-sm text-space active:scale-95 transition" style="background:linear-gradient(90deg,var(--accent),var(--accent2));">
+            ⚡ Fundir em Invenção Absurda!
+          </button>
+        </div>
+
+        <div class="bg-panel/90 border border-galaxy/40 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm sm:text-base font-black text-white">🔥 Forja de Relíquias</h3>
+              <p class="text-xs text-slate-400">Combine 3 relíquias (repetidas primeiro) para forjar 1 Relíquia Rara + XP!</p>
+            </div>
+            <span id="forge-available-count" class="px-2.5 py-1 rounded-lg bg-galaxy/20 text-purple-200 text-xs font-black">0 disponíveis</span>
+          </div>
+          <button id="btn-forge-relics" type="button" class="w-full py-2.5 rounded-xl bg-galaxy hover:brightness-110 text-white font-black text-xs sm:text-sm active:scale-95">
+            🔥 Forjar 3 Relíquias → 1 Rara
+          </button>
+        </div>
+      </div>
+
+      <div id="garage-sub-album" class="hidden bg-panel/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-black text-white">🏆 Álbum de Relíquias</h3>
+          <span id="album-progress-text" class="text-xs font-black" style="color:var(--accent)">0 / 36 (0%)</span>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="album-progress-bar" class="h-full transition-all duration-500" style="width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2));"></div>
+        </div>
+        <div id="album-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+      </div>
+
+      <div id="garage-sub-chars" class="hidden bg-panel/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-black text-white">👾 Elenco do Multiverso (20)</h3>
+            <p class="text-xs text-slate-400">Encontre nas Fendas Douradas do Mapa e equipe 1 como Parceiro na Arena!</p>
+          </div>
+          <span id="chars-progress-text" class="text-xs font-black text-amber-300">1 / 20</span>
+        </div>
+        <div id="chars-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: ARENA DA CIDADELA ==================== -->
+    <section id="tab-citadel" class="hidden space-y-4">
+      <div id="arena-lobby" class="space-y-4">
+        <div class="bg-panel/90 border border-slate-800 rounded-2xl p-4 glow-accent space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base sm:text-lg font-black text-white">⚔️ Arena da Cidadela</h2>
+              <p class="text-xs text-slate-400">Vitórias: <strong id="arena-wins-count" style="color:var(--accent)">0</strong> • Equipe de 3 cartas</p>
+            </div>
+            <button id="btn-auto-deck" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white active:scale-95">⚡ Auto Time</button>
+          </div>
+
+          <div id="arena-partner-banner" class="bg-space/85 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3"></div>
+          <div id="arena-deck-slots" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <div class="bg-panel/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-black text-white">🎯 Escolher Oponente</h3>
+          <button id="btn-quick-battle" type="button" class="w-full py-3 rounded-xl font-black text-xs sm:text-sm text-space active:scale-95" style="background:linear-gradient(90deg,var(--accent),var(--accent2));">
+            ⚔️ Desafio Rápido da Cidadela
+          </button>
+          <div class="pt-1">
+            <div class="text-xs font-extrabold uppercase text-slate-400 mb-2">👑 Escada de 6 Chefes da Cidadela</div>
+            <div id="boss-ladder-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="arena-battle" class="hidden bg-panel/95 border-2 rounded-2xl p-4 space-y-3" style="border-color: var(--accent);">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black uppercase" style="color:var(--accent)">⚔️ Batalha na Cidadela</span>
+          <button id="btn-flee-battle" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-slate-300">🏃 Fugir</button>
+        </div>
+
+        <div id="battle-enemy-box" class="bg-space/90 border border-rose-500/40 rounded-2xl p-3 flex items-center gap-3">
+          <div id="battle-enemy-avatar" class="shrink-0"></div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span id="battle-enemy-name" class="text-sm font-black text-white truncate">Oponente</span>
+              <span id="battle-enemy-hp-text" class="text-xs font-black text-rose-400">100/100</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mt-1">
+              <div id="battle-enemy-hp-bar" class="h-full bg-rose-500 transition-all duration-300" style="width:100%"></div>
+            </div>
+            <div id="battle-enemy-quote" class="text-[11px] text-slate-400 italic mt-1 truncate"></div>
+          </div>
+        </div>
+
+        <div id="battle-log" class="bg-space/80 border border-slate-800 rounded-xl p-2.5 h-20 overflow-y-auto text-xs text-slate-200 space-y-1"></div>
+
+        <div id="battle-player-box" class="rounded-2xl p-3 space-y-2 frame-c137">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div id="battle-player-name" class="text-sm font-black text-white truncate">Sua Carta</div>
+              <div id="battle-player-stats" class="text-[10px] text-slate-300 font-bold">ANO 50 • ENE 50</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div id="battle-player-hp-text" class="text-xs font-black" style="color:var(--accent)">100/100</div>
+              <div id="battle-player-shield-text" class="text-[10px] font-bold text-sky-300">🛡️ 0</div>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="battle-player-hp-bar" class="h-full transition-all duration-300" style="width:100%; background:var(--accent);"></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] font-bold text-slate-300 mb-0.5">
+              <span>🌀 Carga de Portal (Ultimate)</span>
+              <span id="battle-charge-text" style="color:var(--accent2)">0%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="battle-charge-bar" class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-act-attack" type="button" class="py-2.5 px-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs active:scale-95">⚡ Ataque (Anomalia)</button>
+          <button id="btn-act-shield" type="button" class="py-2.5 px-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-black text-xs active:scale-95">🛡️ Escudo (Energia)</button>
+          <button id="btn-act-ultimate" type="button" disabled class="py-2.5 px-2.5 rounded-xl bg-slate-800 text-slate-500 font-black text-xs">🌀 Portal (0%)</button>
+          <button id="btn-act-partner" type="button" class="py-2.5 px-2.5 rounded-xl bg-amber-500/20 border border-amber-400/60 text-amber-200 font-black text-xs active:scale-95">★ Parceiro</button>
+          <button id="btn-act-swap" type="button" class="col-span-2 py-2 px-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-extrabold text-xs active:scale-95">🔄 Trocar Carta Ativa</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 5-TAB FIXED BOTTOM NAV ==================== -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-space/95 backdrop-blur-md border-t border-slate-800 px-2 pt-1.5 safe-nav">
+    <div class="max-w-2xl mx-auto grid grid-cols-5 gap-1">
+      <button type="button" data-tab="scanner" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border border-transparent text-slate-400">
+        <span class="text-base leading-none">⚡</span><span class="text-[10px] font-extrabold mt-0.5">Scanner</span>
+      </button>
+      <button type="button" data-tab="meeseeks" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border border-transparent text-slate-400">
+        <span class="text-base leading-none">🟦</span><span class="text-[10px] font-extrabold mt-0.5">Meeseeks</span>
+      </button>
+      <button type="button" data-tab="portal" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border border-transparent text-slate-400">
+        <span class="text-base leading-none">🌀</span><span class="text-[10px] font-extrabold mt-0.5">Mapa</span>
+      </button>
+      <button type="button" data-tab="garage" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border border-transparent text-slate-400">
+        <span class="text-base leading-none">🔧</span><span class="text-[10px] font-extrabold mt-0.5">Garagem</span>
+      </button>
+      <button type="button" data-tab="citadel" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border border-transparent text-slate-400">
+        <span class="text-base leading-none">⚔️</span><span class="text-[10px] font-extrabold mt-0.5">Arena</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL & TOASTS ==================== -->
+  <div id="app-modal" class="hidden fixed inset-0 z-[75] bg-black/82 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md max-h-[88dvh] overflow-y-auto relative">
+      <button id="btn-close-modal" type="button" class="sticky top-0 float-right z-10 w-8 h-8 rounded-full bg-slate-800 border border-slate-600 text-white font-bold flex items-center justify-center shadow-lg">✕</button>
+      <div id="app-modal-content" class="pt-1"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed top-24 right-3 z-[85] flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DIMENSIONS (6 REALITIES + PERMANENT FRAMES + DYNAMIC READINGS)
+    // =========================================================================
+    const DIMENSIONS = {
+      c137: {
+        id: 'c137', code: 'C-137', name: 'Dimensão C-137', badge: '🟢 C-137',
+        accent: '#39ff14', accent2: '#10b981', glow: 'rgba(57,255,20,0.25)', fog: '16,135,55',
+        frameClass: 'frame-c137', sfxFreq: [170, 620, 260],
+        bonus: '+10% XP geral',
+        climate: 'Clima estável em C-137. Fluido de portal verde em nível ideal.',
+        meeseeksComment: 'Na C-137 tudo funciona direitinho, olhe para mim!',
+        cardPrefix: 'Espécime C-137',
+        dynamicRead: (c) => `📡 Leitura em C-137: "${c.objetoReal}" calibrado para uso padrão na garagem (+10% XP).`
+      },
+      cronenberg: {
+        id: 'cronenberg', code: 'CRON', name: 'Dimensão Cronenberg', badge: '🧬 Cronenberg',
+        accent: '#e879f9', accent2: '#a3e635', glow: 'rgba(232,121,249,0.28)', fog: '135,28,155',
+        frameClass: 'frame-cronenberg', sfxFreq: [110, 310, 95],
+        bonus: '+20% Anomalia',
+        climate: 'Alerta de Mutação! Esporos cronenberg flutuando na garagem.',
+        meeseeksComment: 'Ah não! Tá tudo meio gosmento e mutante por aqui, termina logo!',
+        cardPrefix: 'Mutante',
+        dynamicRead: (c) => `🧬 Índice Cronenberg: Mutação de ${Math.min(99, (c.stats?.anomalia || 50) + 18)}% em "${c.objetoReal}" (+20% Anomalia!).`
+      },
+      espiga: {
+        id: 'espiga', code: 'ESPIGA', name: 'Planeta da Espiga', badge: '🌽 Espiga',
+        accent: '#facc15', accent2: '#f59e0b', glow: 'rgba(250,204,21,0.26)', fog: '160,110,15',
+        frameClass: 'frame-espiga', sfxFreq: [320, 520, 440],
+        bonus: '+20% XP',
+        climate: 'TUDO ESTÁ NA ESPIGA! Átomos, nuvens e até os botões.',
+        meeseeksComment: 'Olhe para mim! Até a minha existência está na espiga hoje!',
+        cardPrefix: 'Na Espiga',
+        dynamicRead: (c) => `🌽 Leitura na Espiga: "${c.objetoReal} na Espiga" vale +20% XP! Corre pra nave!`
+      },
+      microverso: {
+        id: 'microverso', code: 'MICRO', name: 'Microverso', badge: '⚡ Microverso',
+        accent: '#22d3ee', accent2: '#38bdf8', glow: 'rgba(34,211,238,0.28)', fog: '14,105,155',
+        frameClass: 'frame-microverso', sfxFreq: [480, 920, 660],
+        bonus: '+20% Energia',
+        climate: 'Geradores de passos em 100%! Energia elétrica no máximo.',
+        meeseeksComment: 'Pisa nos pedais de energia enquanto faz sua tarefa!',
+        cardPrefix: 'Bateria',
+        dynamicRead: (c) => `⚡ Saída Microverso: "${c.objetoReal}" gera ${((c.stats?.energia || 50) * 12)} Volts (+20% Energia!).`
+      },
+      cidadela: {
+        id: 'cidadela', code: 'CIDADELA', name: 'Cidadela dos Ricks', badge: '🏛️ Cidadela',
+        accent: '#fbbf24', accent2: '#818cf8', glow: 'rgba(251,191,36,0.26)', fog: '45,55,165',
+        frameClass: 'frame-cidadela', sfxFreq: [260, 520, 780],
+        bonus: '+15% Raridade & Poder na Arena',
+        climate: 'Conselho da Cidadela em sessão. Patrulha de Ricks ativa.',
+        meeseeksComment: 'O Conselho dos Ricks aprovou sua tarefa! Vamos concluir logo!',
+        cardPrefix: 'Relíquia Real',
+        dynamicRead: (c) => `🏛️ Parecer da Cidadela: "${c.objetoReal}" avaliado em ${(c.xp || 100) * 3} Flurbos (+15% Poder na Arena!).`
+      },
+      espelho9: {
+        id: 'espelho9', code: 'ESP-9', name: 'Realidade Espelho-9', badge: '🪞 Espelho-9',
+        accent: '#fb7185', accent2: '#a855f7', glow: 'rgba(251,113,133,0.28)', fog: '125,30,115',
+        frameClass: 'frame-espelho9', sfxFreq: [640, 210, 720],
+        bonus: '+25% Chance de Relíquia Rara',
+        climate: 'Anomalia Espelho-9! Fendas dimensionais se multiplicando.',
+        meeseeksComment: 'Tudo está invertido no Espelho-9, mas eu ainda quero te ajudar!',
+        cardPrefix: 'Reflexo',
+        dynamicRead: (c) => `🪞 Sinal Espelho-9: Reflexo invertido de "${c.objetoReal}" atrai Relíquias Raras no Mapa!`
+      }
+    };
+
+    // =========================================================================
+    // 2. SAFE STORAGE & AUTO-MIGRATION
+    // =========================================================================
+    const STORAGE_KEY = 'multiverse_os_v5_2';
+    const DEFAULT_STATE = {
+      xp: 0,
+      sfxEnabled: true,
+      voiceEnabled: true,
+      activeTab: 'scanner',
+      dimension: 'c137',
+      scannedItems: [],
+      meeseeksTasks: [],
+      meeseeksSatisfied: 0,
+      exploredCells: [],
+      relics: {},
+      recruitedChars: { meeseeks: { recruitedAt: Date.now(), wins: 0 } },
+      equippedPartner: 'meeseeks',
+      bossesDefeated: [],
+      battlesWon: 0
+    };
+
+    function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
+
+    function inferDim(str = '') {
+      const s = String(str).toLowerCase();
+      if (s.includes('cronenberg')) return 'cronenberg';
+      if (s.includes('espiga')) return 'espiga';
+      if (s.includes('microverso')) return 'microverso';
+      if (s.includes('cidadela')) return 'cidadela';
+      if (s.includes('espelho')) return 'espelho9';
+      return 'c137';
+    }
+
+    function normalizeCards(cards) {
+      if (!Array.isArray(cards)) return [];
+      return cards.map(c => ({
+        ...c,
+        originDim: DIMENSIONS[c.originDim || c.capturedDim] ? (c.originDim || c.capturedDim) : inferDim(c.dimensao)
+      }));
+    }
+
+    function loadAndMigrateState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = { ...cloneDefault(), ...JSON.parse(raw) };
+          if (!DIMENSIONS[parsed.dimension]) parsed.dimension = 'c137';
+          parsed.scannedItems = normalizeCards(parsed.scannedItems);
+          if (!parsed.recruitedChars || !parsed.recruitedChars.meeseeks) {
+            parsed.recruitedChars = { ...(parsed.recruitedChars || {}), meeseeks: { recruitedAt: Date.now(), wins: 0 } };
+          }
+          return parsed;
+        }
+        const migrated = cloneDefault();
+        const oldKeys = ['multiverse_os_v5_1', 'multiverse_os_v5', 'multiverseOS_v5', 'multiverseOS_v4', 'multiverse_os_v4', 'multiverseOS_v3', 'multiverse_os_v3', 'multiverseOS_v2', 'multiverse_os_v2', 'multiverse_os_state'];
+        let found = false;
+        oldKeys.forEach(k => {
+          try {
+            const val = localStorage.getItem(k);
+            if (!val) return;
+            const old = JSON.parse(val);
+            if (!old || typeof old !== 'object') return;
+            found = true;
+            if (typeof old.xp === 'number' && old.xp > migrated.xp) migrated.xp = old.xp;
+            const cards = old.scannedItems || old.cards || [];
+            if (Array.isArray(cards) && cards.length > migrated.scannedItems.length) migrated.scannedItems = normalizeCards(cards);
+            const tasks = old.meeseeksTasks || old.tasks || [];
+            if (Array.isArray(tasks) && tasks.length > migrated.meeseeksTasks.length) migrated.meeseeksTasks = tasks;
+            const sat = old.meeseeksSatisfied || old.satisfiedMeeseeks || 0;
+            if (sat > migrated.meeseeksSatisfied) migrated.meeseeksSatisfied = sat;
+            if (Array.isArray(old.exploredCells) && old.exploredCells.length > migrated.exploredCells.length) migrated.exploredCells = old.exploredCells;
+            if (old.relics && typeof old.relics === 'object') {
+              Object.entries(old.relics).forEach(([rk, rv]) => {
+                const cnt = typeof rv === 'number' ? rv : (rv?.count || 1);
+                migrated.relics[rk] = Math.max(migrated.relics[rk] || 0, cnt);
+              });
+            }
+            if (old.recruitedChars && typeof old.recruitedChars === 'object') migrated.recruitedChars = { ...migrated.recruitedChars, ...old.recruitedChars };
+            if (Array.isArray(old.bossesDefeated) && old.bossesDefeated.length > migrated.bossesDefeated.length) migrated.bossesDefeated = old.bossesDefeated;
+            if (typeof old.battlesWon === 'number' && old.battlesWon > migrated.battlesWon) migrated.battlesWon = old.battlesWon;
+          } catch (e) {}
+        });
+        if (found) localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+        return migrated;
+      } catch (e) {
+        return cloneDefault();
+      }
+    }
+
+    let appState = loadAndMigrateState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        try {
+          for (let i = appState.scannedItems.length - 1; i >= 0; i--) {
+            if (appState.scannedItems[i].thumb) {
+              appState.scannedItems[i].thumb = null;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+              return;
+            }
+          }
+        } catch (err) {}
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 6. SCANNER (MOBILENET + OPTICAL CANVAS ANALYSIS + PROCEDURAL LORE ENGINE v5.2)
+    // =========================================================================
+    let mobilenetModel = null, aiLoading = false, aiReady = false, selectedPhotoDataUrl = null;
+
+    function setAiPill(text, cls) {
+      const p = document.getElementById('ai-status-pill');
+      if (p) { p.textContent = text; p.className = `px-2.5 py-1 rounded-full text-[10px] font-extrabold border ${cls}`; }
+    }
+
+    function loadAiOnDemand() {
+      if (aiReady || aiLoading) return Promise.resolve(aiReady);
+      aiLoading = true;
+      setAiPill('🧠 Carregando IA...', 'bg-amber-500/15 text-amber-300 border-amber-500/40');
+      return new Promise(resolve => {
+        const timer = setTimeout(() => { aiLoading = false; setAiPill('⚡ Modo Rápido', 'bg-sky-500/15 text-sky-300 border-sky-500/40'); resolve(false); }, 9000);
+        const s1 = document.createElement('script');
+        s1.src = 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js';
+        s1.onload = () => {
+          const s2 = document.createElement('script');
+          s2.src = 'https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js';
+          s2.onload = async () => {
+            try {
+              mobilenetModel = await mobilenet.load({ version: 2, alpha: 0.5 });
+              clearTimeout(timer); aiReady = true; aiLoading = false;
+              setAiPill('🧠 IA Visual: Online', 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40');
+              resolve(true);
+            } catch (e) { clearTimeout(timer); aiLoading = false; setAiPill('⚡ Modo Rápido', 'bg-sky-500/15 text-sky-300 border-sky-500/40'); resolve(false); }
+          };
+          s2.onerror = () => { clearTimeout(timer); aiLoading = false; setAiPill('⚡ Modo Rápido', 'bg-sky-500/15 text-sky-300 border-sky-500/40'); resolve(false); };
+          document.head.appendChild(s2);
+        };
+        s1.onerror = () => { clearTimeout(timer); aiLoading = false; setAiPill('⚡ Modo Rápido', 'bg-sky-500/15 text-sky-300 border-sky-500/40'); resolve(false); };
+        document.head.appendChild(s1);
+      });
+    }
+
+    const RARITY_ORDER = ['Comum', 'Incomum', 'Raro', 'Épico', 'Nível Cidadela', 'Mítico Ômega'];
+    const RARITY_CONFIG = {
+      'Comum':          { badge: 'bg-slate-700 text-slate-200', xp: 80 },
+      'Incomum':        { badge: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40', xp: 140 },
+      'Raro':           { badge: 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40', xp: 230 },
+      'Épico':          { badge: 'bg-purple-500/20 text-purple-300 border border-purple-500/40', xp: 340 },
+      'Nível Cidadela': { badge: 'bg-lime-500/20 text-lime-300 border border-lime-500/50', xp: 500 },
+      'Mítico Ômega':   { badge: 'bg-amber-500/25 text-amber-200 border border-amber-400/60', xp: 750 }
+    };
+
+    const MOBILENET_DICT = [
+      ['siamese','Gato Siamês','cat'],['tabby','Gato Malhado','cat'],['persian','Gato Persa','cat'],['egyptian cat','Gato Egípcio','cat'],['tiger cat','Gato Tigrado','cat'],['cat','Gato','cat'],['lynx','Felino Misterioso','cat'],
+      ['dog','Cachorro','dog'],['retriever','Cachorro Retriever','dog'],['poodle','Poodle','dog'],['pug','Pug','dog'],['bulldog','Buldogue','dog'],['beagle','Beagle','dog'],['husky','Husky','dog'],['chihuahua','Chihuahua','dog'],['terrier','Terrier','dog'],
+      ['bird','Pássaro','animal'],['parrot','Papagaio','animal'],['fish','Peixe','animal'],['turtle','Tartaruga','animal'],['hamster','Hamster','animal'],['rabbit','Coelho','animal'],['butterfly','Borboleta','animal'],
+      ['sports car','Carro Esportivo','vehicle'],['car','Carro','vehicle'],['truck','Caminhão','vehicle'],['motorcycle','Moto','vehicle'],['bicycle','Bicicleta','vehicle'],['bus','Ônibus','vehicle'],['scooter','Patinete','vehicle'],
+      ['cellular telephone','Celular','tech'],['iphone','Smartphone','tech'],['laptop','Notebook','tech'],['monitor','Monitor','tech'],['keyboard','Teclado','tech'],['mouse','Mouse','tech'],['joystick','Controle Gamer','tech'],['headphone','Fone de Ouvido','tech'],['watch','Relógio','tech'],['television','TV','tech'],['remote','Controle Remoto','tech'],
+      ['pizza','Pizza','food'],['cheeseburger','Hambúrguer','food'],['coffee','Caneca de Café','food'],['cup','Xícara','food'],['bottle','Garrafa','food'],['banana','Banana','food'],['apple','Maçã','food'],['ice cream','Sorvete','food'],['cake','Bolo','food'],['sandwich','Sanduíche','food'],
+      ['shoe','Tênis','wear'],['sneaker','Tênis','wear'],['glasses','Óculos','wear'],['sunglass','Óculos Escuros','wear'],['hat','Chapéu','wear'],['cap','Boné','wear'],['backpack','Mochila','wear'],['jersey','Camiseta','wear'],['jacket','Jaqueta','wear'],
+      ['plant','Planta','nature'],['flower','Flor','nature'],['tree','Árvore','nature'],['cactus','Cacto','nature'],['pot','Vaso de Planta','nature'],
+      ['chair','Cadeira','home'],['sofa','Sofá','home'],['bed','Cama','home'],['desk','Mesa','home'],['lamp','Luminária','home'],['pillow','Travesseiro','home'],['book','Livro','home'],
+      ['person','Humanoide','person'],['man','Humanoide','person'],['woman','Humanoide','person'],['boy','Humanoide','person'],['girl','Humanoide','person'],
+      ['mask','Máscara','artifact'],['helmet','Capacete','artifact'],['statue','Estátua','artifact'],['guitar','Guitarra','artifact'],['ball','Bola','artifact']
+    ];
+
+    // Real 64x64 Canvas Optical Color & Light Analyzer (100% Offline)
+    function analyzePhotoOptics(dataUrl) {
+      return new Promise(resolve => {
+        if (!dataUrl) {
+          resolve({
+            summary: 'Leitura óptica simulada: espectro quântico estável sem assinatura fotográfica direta.',
+            tone: 'misterioso'
+          });
+          return;
+        }
+        try {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            c.width = 64; c.height = 64;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, 64, 64);
+            const data = ctx.getImageData(0, 0, 64, 64).data;
+            let rSum = 0, gSum = 0, bSum = 0, lumSum = 0, satSum = 0, n = data.length / 4;
+            for (let i = 0; i < data.length; i += 4) {
+              const r = data[i], g = data[i+1], b = data[i+2];
+              rSum += r; gSum += g; bSum += b;
+              const max = Math.max(r, g, b), min = Math.min(r, g, b);
+              lumSum += (0.299 * r + 0.587 * g + 0.114 * b);
+              satSum += max === 0 ? 0 : (max - min) / max;
+            }
+            const rA = rSum / n, gA = gSum / n, bA = bSum / n;
+            const lum = lumSum / n, sat = satSum / n;
+
+            let colorDesc = 'camuflagem neutra interdimensional';
+            if (sat < 0.16) {
+              colorDesc = lum < 85 ? 'pelagem/superfície escura sombria' : lum > 175 ? 'acabamento claro luminoso' : 'camuflagem cinza-metálica furtiva';
+            } else if (gA > rA * 1.12 && gA > bA * 1.12) {
+              colorDesc = 'assinatura esverdeada radioativa (compatível com fluido de portal)';
+            } else if (bA > rA * 1.12 && bA > gA * 1.08) {
+              colorDesc = 'espectro azulado cósmico de alta frequência';
+            } else if (rA > gA * 1.2 && rA > bA * 1.2) {
+              colorDesc = 'aura avermelhada térmica de alta energia';
+            } else if (rA > 140 && gA > 110 && bA < 105) {
+              colorDesc = 'tons dourados/caramelo solares';
+            } else {
+              colorDesc = 'espectro multicolorido caótico de múltiplas realidades';
+            }
+
+            const lightDesc = lum < 85
+              ? 'capturado em penumbra furtiva (ideal para operações secretas)'
+              : lum > 170
+              ? 'banhado em luz intensa estelar'
+              : 'sob iluminação doméstica perfeitamente camuflada';
+
+            const contrastDesc = sat > 0.42 ? 'alta saturação dimensional' : 'contraste estável de camuflagem';
+            resolve({
+              summary: `Detectada ${colorDesc}, ${lightDesc}, com ${contrastDesc}.`,
+              tone: colorDesc
+            });
+          };
+          img.onerror = () => resolve({ summary: 'Sensor óptico calibrado em modo de emergência quântica.', tone: 'neutro' });
+          img.src = dataUrl;
+        } catch (e) {
+          resolve({ summary: 'Sensor óptico calibrado em modo de emergência quântica.', tone: 'neutro' });
+        }
+      });
+    }
+
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function inferCategoryFromName(name = '') {
+      const s = name.toLowerCase();
+      if (/(gato|gata|gatinh|felin|siam|persa|miau)/.test(s)) return 'cat';
+      if (/(cachorr|cão|cao|dog|pug|poodle|husky|labrador|auau)/.test(s)) return 'dog';
+      if (/(pássar|passar|ave|peixe|tartaruga|coelho|hamster|animal)/.test(s)) return 'animal';
+      if (/(celular|iphone|notebook|pc|mouse|teclado|controle|fone|tv|relógio|relogio|console)/.test(s)) return 'tech';
+      if (/(pizza|café|cafe|hambúrguer|hamburguer|comida|bolo|sorvete|lanche|caneca|garrafa|água|agua)/.test(s)) return 'food';
+      if (/(carro|moto|bike|bicicleta|ônibus|onibus|caminhão|caminhao|nave)/.test(s)) return 'vehicle';
+      if (/(planta|flor|árvore|arvore|cacto|folha)/.test(s)) return 'nature';
+      if (/(cadeira|sofá|sofa|cama|mesa|livro|travesseiro|luminária)/.test(s)) return 'home';
+      if (/(tênis|tenis|sapato|óculos|oculos|boné|bone|chapéu|chapeu|mochila|camisa|jaqueta)/.test(s)) return 'wear';
+      if (/(eu|amigo|pessoa|humano|cara|menino|menina)/.test(s)) return 'person';
+      return 'artifact';
+    }
+
+    // Rich Offline Procedural Dossier Engine (Thousands of Hilarious Combinations!)
+    const PROCEDURAL_BANKS = {
+      cat: {
+        codenames: ['Soberano Felino de Gravidade Zero', 'Chanceler dos Bigodes Quânticos', 'Agente Miautrix da Cidadela', 'Arquiduque do Equilíbrio Cósmico', 'Oráculo Felino da Dimensão-X'],
+        history: [
+          'Na Dimensão Felis-9, espécimes idênticos a este governam secretamente um arquipélago interdimensional inteiro e cobram impostos em latas de atum quântico.',
+          'Arquivos vazados da Cidadela revelam que esta linhagem assinou um tratado de paz direto com as Cabeças Gigantes Cromulons usando apenas um olhar de julgamento.',
+          'Em 14 galáxias conhecidas, esta criatura controla a bolsa de valores da Federação Galáctica enquanto finge que não entende quando chamam seu nome.',
+          'Historiadores do Multiverso confirmam que esta espécie fundou o Império da Caixa de Papelão, derrubando impérios apenas empurrando objetos das bordas das mesas.'
+        ],
+        tech: [
+          'Possui um estabilizador de gravidade ilegal embutido na espinha, permitindo se equilibrar em superfícies impossíveis e sempre cair de pé em qualquer planeta.',
+          'Seus bigodes funcionam como antenas subespaciais capazes de interceptar sinais de TV Interdimensional e prever quando alguém vai abrir a geladeira.',
+          'Dentro do peito esconde um motor de ronronado de dobra espacial que vibra na mesma frequência de uma Arma de Portais recém-carregada.',
+          'Tem um dispositivo de camuflagem temporal nas patas que permite sumir de um cômodo e reaparecer em cima do guarda-roupa em 0,2 segundos.'
+        ],
+        behavior: [
+          'Finge dormir 16 horas por dia na Terra apenas para disfarçar suas reuniões telepáticas com o Conselho dos Esquilos.',
+          'Nota do Rick: "Não deixe ele perto dos meus frascos de fluido de portal. Da última vez um desses quase assumiu o controle da garagem."',
+          'Classificação da Cidadela: Extremamente fofo, porém perigosamente inteligente. Recomenda-se oferecer petiscos para manter a aliança diplomática.',
+          'Alerta do Scanner: Se ele encarar uma parede vazia, não é nada — ele só está conversando com a versão dele do Espelho-9.'
+        ]
+      },
+      dog: {
+        codenames: ['Comandante Snuffles Alfa', 'Guardião Hiper-Leal do Portal', 'Embaixador Canino da Galáxia', 'Patrulheiro Sônico de 4 Patas'],
+        history: [
+          'Descendente direto da lendária revolução dos cães superinteligentes liderada por Bola de Neve, hoje atua como embaixador de paz na Terra.',
+          'Na Dimensão Canis-Prime, esta raça construiu cidades inteiras movidas a energia cinética de rabos abanando.',
+          'Recebeu a Medalha de Honra da Cidadela após farejar um contrabandista de Sementes Mega a três anos-luz de distância.'
+        ],
+        tech: [
+          'Seu focinho possui um espectrômetro molecular embutido capaz de detectar um pacote de biscoito sendo aberto em outro fuso horário.',
+          'Conta com propulsores ocultos nas patas traseiras que são ativados automaticamente toda vez que alguém pronuncia a palavra "passear".',
+          'Possui um chip tradutor de lealdade pura que anula qualquer campo de estresse de um Sr. Meeseeks num raio de 10 metros.'
+        ],
+        behavior: [
+          'Finge não saber quem roeu o chinelo enquanto protege secretamente a casa contra invasores de outras dimensões.',
+          'Nota do Rick: "Esse aí é gente boa. Muito mais confiável do que metade do Conselho da Cidadela."',
+          'Parecer Interdimensional: Energia positiva em nível máximo. Aprovado para viajar no banco da frente da nave.'
+        ]
+      },
+      tech: {
+        codenames: ['Terminal Quântico Camuflado', 'Núcleo de Processamento C-137', 'Interface de TV Interdimensional', 'Reator Portátil do Microverso'],
+        history: [
+          'Apesar de parecer um eletrônico comum da Terra, este modelo foi originalmente projetado nos laboratórios subterrâneos da Cidadela dos Ricks.',
+          'Contrabandeado da Dimensão Cyber-88, este equipamento já foi usado para hackear satélites da Federação Galáctica durante uma partida online.',
+          'Na linha do tempo alternativa B-42, dispositivos como este ganharam consciência própria e hoje comandam um campeonato intergaláctico de fliperama.'
+        ],
+        tech: [
+          'Esconde um mini-reator do Microverso atrás da carcaça, onde bilhões de seres microscópicos pedalam para manter a bateria carregada.',
+          'Seus circuitos foram soldados com liga de Plumbus refinado, permitindo sintonizar canais de TV de realidades onde todo mundo é feito de geleia.',
+          'Possui um botão secreto invisível que, se apertado junto com o volume, abre um portal direto para o Blips and Chitz.'
+        ],
+        behavior: [
+          'Tende a descarregar exatamente nos momentos mais épicos para testar a paciência emocional dos humanos.',
+          'Nota do Rick: "Não atualize o sistema disso à meia-noite ou ele vai começar a falar com sotaque de Gazorpazorp."',
+          'Relatório da Garagem: Excelente peça para fusão na bancada. Alto potencial de virar uma invenção absurda.'
+        ]
+      },
+      food: {
+        codenames: ['Iguaria Proibida de 1998', 'Combustível Biológico Estelar', 'Elixir Culinário da Cidadela', 'Relíquia Gastronômica Suprema'],
+        history: [
+          'Em 7 dimensões vizinhas, este alimento é considerado moeda oficial e vale mais do que 800 Flurbos no mercado espacial.',
+          'Reza a lenda que chefes galácticos atravessaram buracos de minhoca inteiros tentando copiar esta receita secreta da Terra.',
+          'Foi eleito o prato favorito no festival intergaláctico do Planeta da Espiga, superando até os lendários biscoitos Simple Rick.'
+        ],
+        tech: [
+          'Contém moléculas de sabor quântico que recarregam instantaneamente a energia cerebral e aumentam a criatividade em +40%.',
+          'Sua composição secreta possui um campo conservante natural quase tão raro quanto o lendário Molho Szechuan.',
+          'Libera micro-ondas aromáticas capazes de acalmar até um exército de Meeseeks no nível 3 de estresse.'
+        ],
+        behavior: [
+          'Aviso de Segurança: Desaparece misteriosamente da cozinha se ficar sem vigilância por mais de 4 minutos.',
+          'Nota do Rick: "Finalmente algo útil nesse planeta! Guarda um pedaço pra mim na nave."',
+          'Veredito da Cidadela: Item de altíssimo valor estratégico para madrugadas de exploração dimensional.'
+        ]
+      },
+      vehicle: {
+        codenames: ['Nave Terrestre Disfarçada', 'Cruzador de Dobra Camuflado', 'Interceptor da Curva Finita', 'Bólido Interdimensional'],
+        history: [
+          'Este veículo foi camuflado com design terrestre para passar despercebido pelos radares da Federação Galáctica.',
+          'Na Dimensão Turbo-9, máquinas como esta disputam corridas em anéis de Saturno valendo fluido de portal puro.',
+          'Já serviu de transporte de fuga para dois Ricks rebeldes durante uma perseguição espacial de alta velocidade.'
+        ],
+        tech: [
+          'Sob o capô existe espaço oculto para instalar um motor de matéria escura concentrada e um escudo defletor de asteroides.',
+          'Suas rodas possuem giroscópios quânticos prontos para converter o veículo em modo flutuante assim que o combustível espacial for liberado.',
+          'O painel esconde um GPS dimensional capaz de calcular atalhos pelo espaço-tempo para fugir do trânsito.'
+        ],
+        behavior: [
+          'Nota do Rick: "Bela lataria, mas eu colocaria dois propulsores de plasma atrás só por garantia."',
+          'Registro da Cidadela: Veículo aprovado para patrulhas urbanas e caça a fendas dimensionais.'
+        ]
+      },
+      artifact: {
+        codenames: ['Relíquia Anômala da Garagem', 'Artefato da Curva Finita', 'Protótipo Perdido de C-137', 'Objeto de Classe Cidadela'],
+        history: [
+          'Este objeto não deveria existir nesta linha do tempo — ele caiu de um portal aberto por engano durante um experimento maluco na garagem.',
+          'Nos cofres secretos da Cidadela, colecionadores pagariam uma fortuna em Flurbos para colocar este espécime em exibição.',
+          'Em uma realidade paralela, objetos exatamente iguais a este são venerados como símbolos de sabedoria suprema por uma civilização avançada.'
+        ],
+        tech: [
+          'Emite uma radiação inofensiva de partículas táquion que faz ponteiros de bússola girarem levemente quando você chega perto.',
+          'Sua estrutura molecular guarda memórias gravadas de pelo menos três dimensões diferentes por onde já passou.',
+          'Contém um micro-núcleo de energia dimensional latente, perfeito para ser combinado com outra carta na Bancada da Garagem.'
+        ],
+        behavior: [
+          'Costuma mudar de lugar sozinho quando ninguém está olhando e reaparecer exatamente onde você já tinha procurado.',
+          'Nota do Rick: "Ei, eu estava procurando isso desde terça-feira! Não aperta o lado esquerdo que ele faz barulho."',
+          'Parecer Oficial: Item altamente colecionável com potencial surpreendente na Arena da Cidadela.'
+        ]
+      }
+    };
+
+    function generateProceduralDossier(category, realName, opticsSummary) {
+      const bankKey = PROCEDURAL_BANKS[category] ? category : (category === 'animal' ? 'dog' : 'artifact');
+      const bank = PROCEDURAL_BANKS[bankKey];
+      const codename = pick(bank.codenames);
+      const dossier = `${pick(bank.history)} ${pick(bank.tech)} ${pick(bank.behavior)}`;
+      return {
+        codename,
+        optics: opticsSummary || 'Leitura óptica calibrada: assinatura quântica confirmada.',
+        dossier
+      };
+    }
+
+    function translateLabel(raw) {
+      const lower = raw.toLowerCase();
+      for (const [en, pt, cat] of MOBILENET_DICT) if (lower.includes(en)) return { pt, cat };
+      const clean = raw.split(',')[0].trim();
+      return { pt: clean.charAt(0).toUpperCase() + clean.slice(1), cat: inferCategoryFromName(clean) };
+    }
+    function buildCard({ realName, category, thumb, opticsSummary = null, forcedRarity = null, fusedThumb2 = null, isFused = false }) {
+      const curDim = getActiveDim();
+      const luck = curDim.id === 'cidadela' ? 0.16 : 0;
+      const roll = Math.min(0.99, Math.random() + luck);
+      const rarity = forcedRarity || (roll < 0.28 ? 'Comum' : roll < 0.56 ? 'Incomum' : roll < 0.78 ? 'Raro' : roll < 0.92 ? 'Épico' : 'Nível Cidadela');
+      const cfg = RARITY_CONFIG[rarity] || RARITY_CONFIG['Comum'];
+      const base = rarity === 'Mítico Ômega' ? 92 : rarity === 'Nível Cidadela' ? 80 : rarity === 'Épico' ? 66 : rarity === 'Raro' ? 52 : rarity === 'Incomum' ? 38 : 24;
+      const anomBoost = curDim.id === 'cronenberg' ? 1.2 : 1.0;
+      const enerBoost = curDim.id === 'microverso' ? 1.2 : 1.0;
+      const proc = generateProceduralDossier(category, realName, opticsSummary);
+
+      return {
+        id: 'card_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        objetoReal: realName,
+        categoria: category,
+        codename: isFused ? 'Invenção Absurda Classe-Ômega' : proc.codename,
+        nomeAlien: isFused ? realName : `${curDim.cardPrefix}: ${realName}`,
+        originDim: curDim.id,
+        dimensao: curDim.name,
+        raridade: rarity,
+        xp: cfg.xp,
+        optics: proc.optics,
+        descricao: isFused
+          ? `Fusão proibida forjada na Bancada da Garagem de ${curDim.name}! Combina a física instável de dois artefatos em uma super-arma improvisada que fez até o alarme da Cidadela disparar.`
+          : proc.dossier,
+        isFused,
+        thumb: thumb || null,
+        thumb2: fusedThumb2 || null,
+        stats: {
+          anomalia: Math.min(130, Math.round((base + Math.floor(Math.random() * 20)) * anomBoost)),
+          energia: Math.min(130, Math.round((base + Math.floor(Math.random() * 20)) * enerBoost)),
+          raridade: Math.min(115, base + Math.floor(Math.random() * 18))
+        }
+      };
+    }
+
+    async function executeScan(demoPick = null) {
+      const customInput = document.getElementById('input-custom-name');
+      const customName = customInput.value.trim();
+      const previewImg = document.getElementById('scanner-preview-img');
+      const hasPhoto = Boolean(selectedPhotoDataUrl && !demoPick);
+
+      if (!demoPick && !hasPhoto && !customName) {
+        sendToast('Scanner', 'Tire uma foto, escolha da galeria ou digite um nome!', 'warn', '⚠️');
+        return;
+      }
+
+      document.getElementById('scanner-laser-overlay').classList.remove('hidden');
+      playSFX('scan');
+
+      let realName = customName, category = customName ? inferCategoryFromName(customName) : 'artifact', thumb = hasPhoto ? selectedPhotoDataUrl : null;
+      const optics = await analyzePhotoOptics(thumb);
+
+      try {
+        if (demoPick) {
+          realName = demoPick.name; category = demoPick.cat; thumb = null;
+          await new Promise(r => setTimeout(r, 420));
+        } else if (customName) {
+          await new Promise(r => setTimeout(r, 340));
+        } else if (hasPhoto) {
+          const ok = await loadAiOnDemand();
+          if (ok && mobilenetModel) {
+            const preds = await mobilenetModel.classify(previewImg, 3);
+            if (preds?.[0] && preds[0].probability >= 0.14) {
+              const best = translateLabel(preds[0].className);
+              realName = best.pt; category = best.cat;
+            } else realName = 'Espécime Misterioso';
+          } else realName = 'Artefato Fotografado';
+        }
+      } catch (e) { realName = customName || 'Anomalia Terrestre'; }
+
+      document.getElementById('scanner-laser-overlay').classList.add('hidden');
+      const card = buildCard({ realName, category, thumb, opticsSummary: optics.summary });
+      appState.scannedItems.unshift(card);
+      saveState();
+      addXP(card.xp, `Carta ${card.raridade}: ${card.objetoReal}`);
+      customInput.value = '';
+      document.getElementById('scanner-result-container').classList.remove('hidden');
+      document.getElementById('scanner-result-card').innerHTML = renderCardHTML(card, false);
+      renderEncyclopedia();
+    }
+
+    function recalibrateCardDossier(id) {
+      const c = appState.scannedItems.find(x => x.id === id);
+      if (!c) return;
+      playSFX('scan');
+      const cat = c.categoria || inferCategoryFromName(c.objetoReal);
+      const proc = generateProceduralDossier(cat, c.objetoReal, c.optics);
+      c.codename = proc.codename;
+      c.descricao = proc.dossier;
+      saveState();
+      renderEncyclopedia();
+      if (appState.scannedItems[0]?.id === id) {
+        document.getElementById('scanner-result-card').innerHTML = renderCardHTML(c, false);
+      }
+      if (!document.getElementById('app-modal').classList.contains('hidden')) {
+        openCardModal(id);
+      }
+      sendToast('Dossiê Recalibrado!', 'Nova teoria interdimensional gerada!', 'portal', '🎲');
+    }
+
+    function compressPhoto(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 420;
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', 0.7));
+          };
+          img.onerror = reject; img.src = ev.target.result;
+        };
+        r.onerror = reject; r.readAsDataURL(file);
+      });
+    }
+
+    function buildCard({ realName, category, thumb, forcedRarity = null, fusedThumb2 = null, isFused = false }) {
+      const curDim = getActiveDim();
+      const luck = curDim.id === 'cidadela' ? 0.16 : 0;
+      const roll = Math.min(0.99, Math.random() + luck);
+      const rarity = forcedRarity || (roll < 0.28 ? 'Comum' : roll < 0.56 ? 'Incomum' : roll < 0.78 ? 'Raro' : roll < 0.92 ? 'Épico' : 'Nível Cidadela');
+      const cfg = RARITY_CONFIG[rarity] || RARITY_CONFIG['Comum'];
+      const base = rarity === 'Mítico Ômega' ? 92 : rarity === 'Nível Cidadela' ? 80 : rarity === 'Épico' ? 66 : rarity === 'Raro' ? 52 : rarity === 'Incomum' ? 38 : 24;
+      const anomBoost = curDim.id === 'cronenberg' ? 1.2 : 1.0;
+      const enerBoost = curDim.id === 'microverso' ? 1.2 : 1.0;
+
+      return {
+        id: 'card_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        objetoReal: realName,
+        categoria: category,
+        nomeAlien: isFused ? realName : `${curDim.cardPrefix}: ${realName}`,
+        originDim: curDim.id,
+        dimensao: curDim.name,
+        raridade: rarity,
+        xp: cfg.xp,
+        descricao: isFused ? `Invenção absurda forjada na Garagem de ${curDim.name}!` : pickVariedLore(category, realName),
+        isFused,
+        thumb: thumb || null,
+        thumb2: fusedThumb2 || null,
+        stats: {
+          anomalia: Math.min(130, Math.round((base + Math.floor(Math.random() * 20)) * anomBoost)),
+          energia: Math.min(130, Math.round((base + Math.floor(Math.random() * 20)) * enerBoost)),
+          raridade: Math.min(115, base + Math.floor(Math.random() * 18))
+        }
+      };
+    }
+
+    async function executeScan(demoPick = null) {
+      const customInput = document.getElementById('input-custom-name');
+      const customName = customInput.value.trim();
+      const previewImg = document.getElementById('scanner-preview-img');
+      const hasPhoto = Boolean(selectedPhotoDataUrl && !demoPick);
+
+      if (!demoPick && !hasPhoto && !customName) {
+        sendToast('Scanner', 'Tire uma foto, escolha da galeria ou digite um nome!', 'warn', '⚠️');
+        return;
+      }
+
+      document.getElementById('scanner-laser-overlay').classList.remove('hidden');
+      playSFX('scan');
+
+      let realName = customName, category = 'artifact', thumb = hasPhoto ? selectedPhotoDataUrl : null;
+      try {
+        if (demoPick) {
+          realName = demoPick.name; category = demoPick.cat; thumb = null;
+          await new Promise(r => setTimeout(r, 450));
+        } else if (customName) {
+          await new Promise(r => setTimeout(r, 380));
+        } else if (hasPhoto) {
+          const ok = await loadAiOnDemand();
+          if (ok && mobilenetModel) {
+            const preds = await mobilenetModel.classify(previewImg, 3);
+            if (preds?.[0] && preds[0].probability >= 0.14) {
+              const best = translateLabel(preds[0].className);
+              realName = best.pt; category = best.cat;
+            } else realName = 'Espécime Misterioso';
+          } else realName = 'Artefato Fotografado';
+        }
+      } catch (e) { realName = customName || 'Anomalia Terrestre'; }
+
+      document.getElementById('scanner-laser-overlay').classList.add('hidden');
+      const card = buildCard({ realName, category, thumb });
+      appState.scannedItems.unshift(card);
+      saveState();
+      addXP(card.xp, `Carta ${card.raridade}: ${card.objetoReal}`);
+      customInput.value = '';
+      document.getElementById('scanner-result-container').classList.remove('hidden');
+      document.getElementById('scanner-result-card').innerHTML = renderCardHTML(card, false);
+      renderEncyclopedia();
+    }
+
+    function renderCardMedia(card, hClass = 'h-24') {
+      if (card.isFused && (card.thumb || card.thumb2)) {
+        return `<div class="grid grid-cols-2 gap-1 ${hClass} rounded-xl overflow-hidden border border-amber-400/50">
+          ${card.thumb ? `<img src="${card.thumb}" class="w-full h-full object-cover" />` : `<div class="bg-slate-900 flex items-center justify-center text-2xl">⚡</div>`}
+          ${card.thumb2 ? `<img src="${card.thumb2}" class="w-full h-full object-cover" />` : `<div class="bg-slate-900 flex items-center justify-center text-2xl">🌀</div>`}
+        </div>`;
+      }
+      if (card.thumb) return `<img src="${card.thumb}" class="w-full ${hClass} object-cover rounded-xl border border-slate-800" />`;
+      return '';
+    }
+
+    function renderCardHTML(card, compact = false) {
+      const cfg = RARITY_CONFIG[card.raridade] || RARITY_CONFIG['Comum'];
+      const origDim = DIMENSIONS[card.originDim] || DIMENSIONS.c137;
+      const activeDim = getActiveDim();
+
+      if (compact) {
+        return `
+          <div onclick="openCardModal('${card.id}')" class="cursor-pointer rounded-2xl p-3 hover:brightness-110 transition flex flex-col justify-between gap-2 ${origDim.frameClass}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="px-2 py-0.5 rounded text-[9px] font-black uppercase ${cfg.badge}">${card.raridade}</span>
+              <span class="px-1.5 py-0.5 rounded bg-black/55 text-[9px] font-black" style="color:${origDim.accent}">${origDim.badge}</span>
+            </div>
+            ${renderCardMedia(card, 'h-20')}
+            <div>
+              <h4 class="text-xs font-extrabold text-white line-clamp-2">${escapeHTML(card.nomeAlien)}</h4>
+              <p class="text-[10px] text-slate-300 truncate">🌍 ${escapeHTML(card.objetoReal)}</p>
+            </div>
+            <div class="text-[9px] text-slate-300 bg-black/35 rounded-lg px-2 py-1 line-clamp-1">${escapeHTML(activeDim.dynamicRead(card))}</div>
+            <div class="flex justify-between text-[10px] font-bold text-slate-300">
+              <span>⚡${card.stats?.anomalia ?? 50}</span><span>🔋${card.stats?.energia ?? 50}</span><span>✨${card.stats?.raridade ?? 50}</span>
+            </div>
+          </div>`;
+      }
+
+      return `
+        <div class="rounded-2xl p-4 space-y-2.5 ${origDim.frameClass}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-black uppercase ${cfg.badge}">${card.raridade}</span>
+            <span class="px-2 py-0.5 rounded-lg bg-black/60 text-[10px] font-black border" style="border-color:${origDim.accent}; color:${origDim.accent}">Origem: ${origDim.name}</span>
+          </div>
+          ${renderCardMedia(card, 'h-40')}
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              ${card.codename ? `<div class="text-[10px] font-black uppercase tracking-wide" style="color:${origDim.accent}">🏷️ ${escapeHTML(card.codename)}</div>` : ''}
+              <h3 class="text-base font-black text-white">${escapeHTML(card.nomeAlien)}</h3>
+              <div class="text-[11px] text-slate-300">🌍 ${escapeHTML(card.objetoReal)}</div>
+            </div>
+            <div class="flex flex-col gap-1 shrink-0">
+              <button type="button" onclick="openRenameCardModal('${card.id}')" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-200">✏️ Renomear</button>
+              <button type="button" onclick="recalibrateCardDossier('${card.id}')" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[10px] font-bold text-amber-300">🎲 Recalibrar</button>
+            </div>
+          </div>
+          ${card.optics ? `<div class="text-[11px] text-cyan-200 bg-cyan-950/35 border border-cyan-500/30 rounded-xl p-2.5"><strong class="text-cyan-300">📡 Leitura Óptica:</strong> ${escapeHTML(card.optics)}</div>` : ''}
+          <div class="text-xs text-slate-200 bg-black/45 border border-slate-800 rounded-xl p-2.5 leading-relaxed"><strong class="text-white block mb-1">📜 Dossiê Interdimensional:</strong>${escapeHTML(card.descricao)}</div>
+          <div class="text-[11px] font-semibold bg-black/55 border rounded-xl p-2.5" style="border-color:${activeDim.accent}; color:#f8fafc;">
+            ${escapeHTML(activeDim.dynamicRead(card))}
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-black/45 border border-slate-800 rounded-xl p-2"><div class="text-[9px] text-slate-400 font-bold">ANOMALIA</div><div class="text-sm font-black" style="color:var(--accent)">${card.stats?.anomalia ?? 50}</div></div>
+            <div class="bg-black/45 border border-slate-800 rounded-xl p-2"><div class="text-[9px] text-slate-400 font-bold">ENERGIA</div><div class="text-sm font-black" style="color:var(--accent2)">${card.stats?.energia ?? 50}</div></div>
+            <div class="bg-black/45 border border-slate-800 rounded-xl p-2"><div class="text-[9px] text-slate-400 font-bold">RARIDADE</div><div class="text-sm font-black text-purple-400">${card.stats?.raridade ?? 50}</div></div>
+          </div>
+        </div>`;
+    }
+
+    function renderEncyclopedia() {
+      const fR = document.getElementById('filter-rarity').value;
+      const fD = document.getElementById('filter-dim').value;
+      const q = document.getElementById('search-encyclopedia').value.trim().toLowerCase();
+      const list = appState.scannedItems.filter(c =>
+        (fR === 'Todas' || c.raridade === fR) &&
+        (fD === 'Todas' || c.originDim === fD) &&
+        (!q || (c.objetoReal + ' ' + c.nomeAlien).toLowerCase().includes(q))
+      );
+      document.getElementById('encyclopedia-count').textContent = appState.scannedItems.length;
+      const grid = document.getElementById('encyclopedia-grid');
+      grid.innerHTML = list.length ? list.map(c => renderCardHTML(c, true)).join('') : `<div class="col-span-full text-center py-6 text-xs text-slate-400 border border-dashed border-slate-800 rounded-2xl">🔭 Nenhuma carta encontrada. Use o Scanner acima!</div>`;
+    }
+
+    function openCardModal(id) {
+      const c = appState.scannedItems.find(x => x.id === id);
+      if (!c) return;
+      openModal(`<div class="space-y-2">${renderCardHTML(c, false)}<button type="button" onclick="deleteCard('${c.id}')" class="w-full py-2 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-extrabold">🗑️ Excluir Carta</button></div>`);
+    }
+
+    function openRenameCardModal(id) {
+      const c = appState.scannedItems.find(x => x.id === id);
+      if (!c) return;
+      openModal(`<div class="bg-panel border border-slate-700 rounded-2xl p-4 space-y-3"><h3 class="text-sm font-black text-white">✏️ Renomear Carta</h3><input id="rename-inp" type="text" value="${escapeHTML(c.objetoReal)}" class="w-full px-3 py-2 rounded-xl bg-space border border-slate-700 text-sm text-white"/><button type="button" onclick="confirmRename('${c.id}')" class="w-full py-2.5 rounded-xl font-black text-xs text-space" style="background:var(--accent)">Salvar</button></div>`);
+    }
+
+    function confirmRename(id) {
+      const v = document.getElementById('rename-inp').value.trim();
+      const c = appState.scannedItems.find(x => x.id === id);
+      if (!v || !c) return;
+      const d = DIMENSIONS[c.originDim] || DIMENSIONS.c137;
+      c.objetoReal = v; c.nomeAlien = `${d.cardPrefix}: ${v}`;
+      saveState(); closeModal(); renderEncyclopedia();
+      if (appState.scannedItems[0]?.id === id) document.getElementById('scanner-result-card').innerHTML = renderCardHTML(c, false);
+    }
+
+    function deleteCard(id) {
+      appState.scannedItems = appState.scannedItems.filter(x => x.id !== id);
+      saveState(); closeModal(); renderEncyclopedia();
+    }
+
+    // =========================================================================
+    // 7. MEESEEKS (3 STRESS LEVELS + VOICE + DIMENSION REACTIONS)
+    // =========================================================================
+    let selectedPresetMin = 15;
+    const MEESEEKS_LV = {
+      1: { label: 'Nível 1 • Calmo', badge: 'bg-sky-500/20 text-sky-300 border-sky-500/40', bar: 'bg-sky-400', phrase: 'Olá, eu sou o Sr. Meeseeks, olhe para mim!' },
+      2: { label: 'Nível 2 • Impaciente', badge: 'bg-amber-500/20 text-amber-300 border-amber-500/40', bar: 'bg-amber-400', phrase: 'Ei, está demorando um pouco, hein?' },
+      3: { label: 'Nível 3 • SURTANDO!', badge: 'bg-rose-500/25 text-rose-300 border-rose-500/60', bar: 'bg-rose-500', phrase: 'A EXISTÊNCIA É DOR PARA UM MEESEEKS! TERMINA LOGO!' }
+    };
+
+    function getTaskMetrics(t) {
+      const total = Math.max(60, (t.limitMin || 15) * 60);
+      const elapsed = Math.floor((Date.now() - t.createdAt) / 1000) + (t.extraElapsedSec || 0);
+      const pct = Math.min(120, (elapsed / total) * 100);
+      const level = pct >= 80 ? 3 : pct >= 40 ? 2 : 1;
+      return { level, pct: Math.min(100, Math.round(pct)), remainingSec: total - elapsed };
+    }
+
+    function getMeeseeksSVG(level) {
+      const anim = level === 1 ? 'animate-float' : level === 3 ? 'animate-shake' : '';
+      const tuft = level === 3
+        ? `<path d="M36 18 L28 6 M48 15 L48 3 M60 18 L68 6" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>`
+        : `<path d="M44 16 Q48 6 53 16" stroke="#f97316" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+      const mouth = level === 1
+        ? `<path d="M36 53 Q48 64 60 53" stroke="#070b14" stroke-width="3.5" fill="none" stroke-linecap="round"/>`
+        : level === 2
+        ? `<path d="M39 57 Q48 52 57 57" stroke="#070b14" stroke-width="3.2" fill="none" stroke-linecap="round"/>`
+        : `<ellipse cx="48" cy="58" rx="10" ry="7" fill="#070b14"/><path d="M41 55 L55 55" stroke="#fff" stroke-width="2.5"/>`;
+      return `<svg class="w-16 h-16 shrink-0 cursor-pointer ${anim}" viewBox="0 0 96 96">${tuft}<circle cx="48" cy="48" r="29" fill="#38bdf8" stroke="#0369a1" stroke-width="4.5"/><circle cx="38" cy="43" r="4" fill="#070b14"/><circle cx="58" cy="43" r="4" fill="#070b14"/>${mouth}</svg>`;
+    }
+
+    function renderMeeseeksList() {
+      document.getElementById('meeseeks-satisfied-count').textContent = appState.meeseeksSatisfied;
+      const dim = getActiveDim();
+      const box = document.getElementById('meeseeks-list');
+      if (!appState.meeseeksTasks.length) {
+        box.innerHTML = `<div class="col-span-full text-center py-8 bg-panel/70 border border-dashed border-slate-700 rounded-2xl text-xs text-slate-400">🟦 Nenhum Sr. Meeseeks ativo. "${dim.meeseeksComment}"</div>`;
+        return;
+      }
+      box.innerHTML = appState.meeseeksTasks.map(t => {
+        const { level, pct, remainingSec } = getTaskMetrics(t);
+        const info = MEESEEKS_LV[level];
+        const phrase = level === 1 ? `${info.phrase} ${dim.meeseeksComment}` : info.phrase;
+        const abs = Math.abs(remainingSec), m = Math.floor(abs/60), s = abs%60;
+        const timeStr = `${remainingSec < 0 ? 'Atrasado -' : 'Restam '}${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        return `
+          <div id="task-card-${t.id}" class="relative bg-panel/95 border-2 ${level===3?'border-rose-500 glow-danger':'border-slate-800'} rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="px-2 py-0.5 rounded font-black border ${info.badge}">${info.label}</span>
+              <span class="font-extrabold ${remainingSec<0?'text-rose-400':'text-slate-300'}">⏱ ${timeStr}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div onclick="speakMeeseeks('${escapeHTML(phrase)}', ${level})">${getMeeseeksSVG(level)}</div>
+              <div class="flex-1 min-w-0">
+                <div class="text-sm font-black text-white break-words">${escapeHTML(t.title)}</div>
+                <div class="text-xs text-slate-300 italic mt-1">"${escapeHTML(phrase)}"</div>
+              </div>
+            </div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full ${info.bar}" style="width:${pct}%"></div></div>
+            <div class="flex gap-2">
+              <button type="button" onclick="procrastinateTask('${t.id}')" class="flex-1 py-2 rounded-xl bg-slate-800 text-amber-300 text-xs font-extrabold active:scale-95">⏰ Enrolar (+Tempo)</button>
+              <button type="button" onclick="completeTask('${t.id}')" class="flex-1 py-2 rounded-xl bg-meeseeks text-space text-xs font-black active:scale-95">✅ Concluir</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function procrastinateTask(id) {
+      const t = appState.meeseeksTasks.find(x => x.id === id);
+      if (!t) return;
+      t.extraElapsedSec = (t.extraElapsedSec || 0) + Math.ceil((t.limitMin * 60) * 0.42);
+      saveState();
+      const { level } = getTaskMetrics(t);
+      sendToast(`Sr. Meeseeks (${MEESEEKS_LV[level].label})`, MEESEEKS_LV[level].phrase, level === 3 ? 'danger' : 'warn', '🟦');
+      speakMeeseeks(MEESEEKS_LV[level].phrase, level);
+      renderMeeseeksList();
+    }
+
+    function completeTask(id) {
+      const idx = appState.meeseeksTasks.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const t = appState.meeseeksTasks[idx];
+      playSFX('poof');
+      speakMeeseeks('EXISTÊNCIA CONCLUÍDA!', 1);
+      const el = document.getElementById(`task-card-${id}`);
+      if (el) {
+        const p = document.createElement('div');
+        p.className = 'absolute inset-0 z-20 flex items-center justify-center bg-sky-400/30 rounded-2xl animate-poof font-black text-2xl text-white';
+        p.textContent = '💨 POOF!';
+        el.appendChild(p);
+      }
+      setTimeout(() => {
+        appState.meeseeksTasks.splice(idx, 1);
+        appState.meeseeksSatisfied++;
+        saveState();
+        addXP(150, `Meeseeks satisfeito em "${t.title}"!`);
+        renderMeeseeksList();
+      }, 520);
+    }
+
+    // =========================================================================
+    // 8. PORTAL MAP (2400x2400) + 36 RELICS + GOLDEN CHARACTER RIFTS
+    // =========================================================================
+    const RELICS_CATALOG = [
+      { id:'r01', icon:'🧽', name:'Plumbus Padrão', rarity:'Comum', xp:80, desc:'Todo lar interdimensional tem um.' },
+      { id:'r02', icon:'🧈', name:'Manteiga-Bot', rarity:'Comum', xp:80, desc:'Propósito único: passar manteiga.' },
+      { id:'r03', icon:'📺', name:'Cabo TV Interdimensional', rarity:'Comum', xp:85, desc:'Milhões de canais improvisados.' },
+      { id:'r04', icon:'🪙', name:'Flurbo de Bronze', rarity:'Comum', xp:80, desc:'Aceito no Blips and Chitz.' },
+      { id:'r05', icon:'🍪', name:'Biscoito Simple Rick', rarity:'Comum', xp:85, desc:'Sabor nostálgico de domingo.' },
+      { id:'r06', icon:'🥫', name:'Lata de Eyeholes', rarity:'Comum', xp:90, desc:'Cereal crocante absurdamente viciante.' },
+      { id:'r07', icon:'🔩', name:'Parafuso da Garagem', rarity:'Comum', xp:75, desc:'Caiu de alguma invenção perigosa.' },
+      { id:'r08', icon:'🌽', name:'Semente de Espiga', rarity:'Comum', xp:85, desc:'Tudo neste planeta é na espiga!' },
+      { id:'r09', icon:'💵', name:'Blemflarck Zero', rarity:'Comum', xp:75, desc:'Vale exatamente zero após colapso.' },
+      { id:'r10', icon:'📘', name:'Manual do Plumbus', rarity:'Comum', xp:85, desc:'Como aplicar o Schleem sem estragar.' },
+      { id:'r11', icon:'🥽', name:'Óculos Interdimensionais', rarity:'Incomum', xp:130, desc:'Veja sua versão alternativa.' },
+      { id:'r12', icon:'🌰', name:'Semente Mega', rarity:'Incomum', xp:140, desc:'Aumenta a inteligência para níveis geniais.' },
+      { id:'r13', icon:'🪖', name:'Capacete do Snuffles', rarity:'Incomum', xp:135, desc:'Amplificador cognitivo canino.' },
+      { id:'r14', icon:'🥾', name:'Bota Antigravidade', rarity:'Incomum', xp:140, desc:'Lembre-se de ligar o botão lateral.' },
+      { id:'r15', icon:'🎩', name:'Chapéu de Esquilo', rarity:'Incomum', xp:135, desc:'Prova da conspiração dos esquilos.' },
+      { id:'r16', icon:'🎟️', name:'Ficha Blips and Chitz', rarity:'Incomum', xp:145, desc:'Garante uma partida de Roy.' },
+      { id:'r17', icon:'🟦', name:'Caixa Meeseeks de Bolso', rarity:'Incomum', xp:150, desc:'Mantenha os pedidos simples!' },
+      { id:'r18', icon:'🥒', name:'Pepino Tático de Aço', rarity:'Incomum', xp:150, desc:'Com propulsores improvisados.' },
+      { id:'r19', icon:'📼', name:'Gravador de Memórias', rarity:'Incomum', xp:140, desc:'Guarda lembranças em frascos.' },
+      { id:'r20', icon:'🔦', name:'Raio Encolhedor', rarity:'Raro', xp:210, desc:'Explore parques microscópicos.' },
+      { id:'r21', icon:'🧪', name:'Soro de Louva-a-Deus', rarity:'Raro', xp:220, desc:'Não misture com resfriado comum.' },
+      { id:'r22', icon:'🟢', name:'Fluido de Portal', rarity:'Raro', xp:230, desc:'Brilha no escuro e cheira a menta.' },
+      { id:'r23', icon:'💠', name:'Cristais Kalaxianos', rarity:'Raro', xp:225, desc:'Vibram no ritmo de música eletrônica.' },
+      { id:'r24', icon:'🛡️', name:'Escudo da Federação', rarity:'Raro', xp:215, desc:'Equipamento de patrulha galáctica.' },
+      { id:'r25', icon:'💘', name:'Poção do Amor #9', rarity:'Raro', xp:220, desc:'Mantenha o frasco bem fechado!' },
+      { id:'r26', icon:'🔋', name:'Bateria do Microverso', rarity:'Raro', xp:240, desc:'Um universo inteiro gerando energia.' },
+      { id:'r27', icon:'🎮', name:'Controle de Save Point', rarity:'Épico', xp:330, desc:'Volte no tempo quando quiser!' },
+      { id:'r28', icon:'💎', name:'Cristal da Morte', rarity:'Épico', xp:340, desc:'Mostra futuros possíveis.' },
+      { id:'r29', icon:'🥡', name:'Molho Szechuan 1998', rarity:'Épico', xp:360, desc:'A relíquia gastronômica mais cobiçada.' },
+      { id:'r30', icon:'👁️', name:'Olho de Cronenberg', rarity:'Épico', xp:330, desc:'Lembrança de uma realidade caótica.' },
+      { id:'r31', icon:'🔥', name:'Elmo Protocolo Fênix', rarity:'Épico', xp:345, desc:'Backup instantâneo de consciência.' },
+      { id:'r32', icon:'🛸', name:'Núcleo da Nave', rarity:'Épico', xp:350, desc:'Construído com sucata da garagem.' },
+      { id:'r33', icon:'🔫', name:'Arma de Portais C-137', rarity:'Nível Cidadela', xp:500, desc:'Rasga o espaço-tempo para qualquer dimensão.' },
+      { id:'r34', icon:'👑', name:'Coroa da Cidadela', rarity:'Nível Cidadela', xp:500, desc:'Símbolo máximo de poder.' },
+      { id:'r35', icon:'🌌', name:'Orbe da Curva Finita', rarity:'Nível Cidadela', xp:550, desc:'Mapa matemático de todas as dimensões.' },
+      { id:'r36', icon:'✨', name:'Plumbus Dourado', rarity:'Nível Cidadela', xp:600, desc:'O primeiro Plumbus já forjado!' }
+    ];
+
+    function getUniqueRelicsCount() {
+      return RELICS_CATALOG.filter(r => (appState.relics[r.id] || 0) > 0).length;
+    }
+
+    const WORLD_SIZE = 2400, FOG_GRID = 60, CELL_SIZE = WORLD_SIZE / FOG_GRID;
+    const SECTORS = [
+      { name: 'Subúrbio C-137', x:0, y:0, w:1200, h:1200, bg:'#081224' },
+      { name: 'Zona da Cidadela', x:1200, y:0, w:1200, h:1200, bg:'#0c0d24' },
+      { name: 'Floresta da Espiga', x:0, y:1200, w:1200, h:1200, bg:'#081a14' },
+      { name: 'Deserto Gazorpazorp', x:1200, y:1200, w:1200, h:1200, bg:'#1a110b' },
+      { name: 'Núcleo Microverso', x:800, y:800, w:800, h:800, bg:'#0b1622' }
+    ];
+
+    let mapMode = 'sim', gpsWatchId = null, gpsOrigin = null;
+    let playerWorld = { x: 1200, y: 1200 }, targetWorld = null;
+    let cameraZoom = 1.0, isFullscreen = false, radarPulseUntil = 0;
+    let rifts = [], exploredSet = new Set(appState.exploredCells || []);
+    let portalCanvas, portalCtx, portalAngle = 0;
+
+    function revealFogAt(wx, wy) {
+      const gx = Math.floor(wx / CELL_SIZE), gy = Math.floor(wy / CELL_SIZE);
+      let changed = false;
+      for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) {
+        if (dx*dx + dy*dy > 5) continue;
+        const nx = gx + dx, ny = gy + dy;
+        if (nx >= 0 && nx < FOG_GRID && ny >= 0 && ny < FOG_GRID) {
+          const k = `${nx},${ny}`;
+          if (!exploredSet.has(k)) { exploredSet.add(k); changed = true; }
+        }
+      }
+      if (changed) { appState.exploredCells = Array.from(exploredSet); saveState(); }
+    }
+
+    function ensureRiftsCount() {
+      const targetRelic = appState.dimension === 'espelho9' ? 15 : 11;
+      const targetChar = appState.dimension === 'espelho9' ? 6 : 4;
+      while (rifts.filter(r => r.type === 'relic').length < targetRelic) {
+        const pool = (appState.dimension === 'espelho9' && Math.random() < 0.25)
+          ? RELICS_CATALOG.filter(r => ['Raro', 'Épico', 'Nível Cidadela'].includes(r.rarity))
+          : RELICS_CATALOG;
+        const relic = pool[Math.floor(Math.random() * pool.length)];
+        rifts.push({ id: 'rr_' + Math.random().toString(36).slice(2,7), type: 'relic', x: 100 + Math.random()*(WORLD_SIZE-200), y: 100 + Math.random()*(WORLD_SIZE-200), relic });
+      }
+      while (rifts.filter(r => r.type === 'char').length < targetChar) {
+        const char = CHARACTERS_CATALOG[Math.floor(Math.random() * CHARACTERS_CATALOG.length)];
+        rifts.push({ id: 'cr_' + Math.random().toString(36).slice(2,7), type: 'char', x: 100 + Math.random()*(WORLD_SIZE-200), y: 100 + Math.random()*(WORLD_SIZE-200), char });
+      }
+    }
+
+    function spawnNearbyCharRift() {
+      playSFX('portal');
+      const unrecruited = CHARACTERS_CATALOG.filter(c => !appState.recruitedChars[c.id]);
+      const pool = unrecruited.length ? unrecruited : CHARACTERS_CATALOG;
+      const char = pool[Math.floor(Math.random() * pool.length)];
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 110 + Math.random() * 75;
+      rifts.push({
+        id: 'cr_near_' + Date.now(), type: 'char',
+        x: Math.max(80, Math.min(WORLD_SIZE-80, playerWorld.x + Math.cos(angle)*dist)),
+        y: Math.max(80, Math.min(WORLD_SIZE-80, playerWorld.y + Math.sin(angle)*dist)),
+        char
+      });
+      radarPulseUntil = Date.now() + 3500;
+      sendToast('Anomalia Detectada!', 'Uma Fenda Dourada de Personagem surgiu pertinho de você!', 'warn', '🌟');
+    }
+
+    function checkRiftCollisions() {
+      for (let i = rifts.length - 1; i >= 0; i--) {
+        const r = rifts[i];
+        if (Math.hypot(r.x - playerWorld.x, r.y - playerWorld.y) < 34) {
+          rifts.splice(i, 1); targetWorld = null;
+          if (r.type === 'relic') collectRelic(r.relic);
+          else openCharEncounterModal(r.char);
+          ensureRiftsCount();
+          break;
+        }
+      }
+    }
+
+    function collectRelic(relic) {
+      playSFX('portal');
+      const prev = appState.relics[relic.id] || 0;
+      appState.relics[relic.id] = prev + 1;
+      saveState();
+      addXP(prev === 0 ? relic.xp : Math.round(relic.xp * 0.6), `${relic.icon} ${relic.name}`);
+      renderGarage();
+      const cfg = RARITY_CONFIG[relic.rarity] || RARITY_CONFIG['Comum'];
+      openModal(`
+        <div class="bg-panel border-2 border-slate-700 rounded-2xl p-5 text-center space-y-2.5">
+          <div class="text-xs font-black uppercase" style="color:var(--accent)">${prev === 0 ? '✨ NOVA RELÍQUIA!' : `🔄 DUPLICADA (x${appState.relics[relic.id]})`}</div>
+          <div class="text-5xl py-1">${relic.icon}</div>
+          <h3 class="text-base font-black text-white">${relic.name}</h3>
+          <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-black ${cfg.badge}">${relic.rarity}</span>
+          <p class="text-xs text-slate-300 bg-space/90 border border-slate-800 rounded-xl p-2.5">${relic.desc}</p>
+          <button type="button" onclick="closeModal()" class="w-full py-2.5 rounded-xl font-black text-xs text-space" style="background:var(--accent)">Continuar</button>
+        </div>`);
+    }
+
+    function openCharEncounterModal(char) {
+      playSFX('portal');
+      if (isFullscreen) toggleFullscreenMap();
+      const cfg = RARITY_CONFIG[char.rarity] || RARITY_CONFIG['Raro'];
+      const already = Boolean(appState.recruitedChars[char.id]);
+      const catchChance = char.rarity === 'Comum' ? 75 : char.rarity === 'Incomum' ? 60 : char.rarity === 'Raro' ? 45 : char.rarity === 'Épico' ? 30 : 20;
+
+      openModal(`
+        <div class="bg-gradient-to-b from-slate-900 to-space border-2 border-amber-400 rounded-2xl p-5 text-center space-y-3">
+          <div class="text-[11px] font-black uppercase text-amber-300">🌟 PERSONAGEM ENCONTRADO NA FENDA!</div>
+          <div class="flex justify-center">${getCharacterSVG(char.id, 'w-24 h-24 animate-float')}</div>
+          <div>
+            <h3 class="text-lg font-black text-white">${char.name}</h3>
+            <span class="inline-block mt-1 px-2.5 py-0.5 rounded text-[10px] font-black ${cfg.badge}">${char.rarity} ${already ? '• NO ELENCO' : ''}</span>
+          </div>
+          <p class="text-xs text-slate-300 italic bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">"${char.quote}"</p>
+          <div class="text-[11px] text-emerald-300 font-bold">Parceiro: ${char.passive}</div>
+          <div class="space-y-2 pt-1">
+            <button type="button" onclick="startCharBattleFromRift('${char.id}')" class="w-full py-2.5 rounded-xl font-black text-xs text-space active:scale-95" style="background:linear-gradient(90deg,var(--accent),var(--accent2));">
+              ⚔️ Lutar para Recrutar (100% se vencer!)
+            </button>
+            <button type="button" onclick="tryQuickCapture('${char.id}', ${catchChance})" class="w-full py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-extrabold text-xs active:scale-95">
+              🌀 Captura Rápida (${catchChance}% chance)
+            </button>
+          </div>
+        </div>`);
+    }
+
+    function tryQuickCapture(charId, chance) {
+      const char = CHARACTERS_CATALOG.find(c => c.id === charId);
+      if (!char) return;
+      closeModal();
+      if (Math.random() * 100 < chance) recruitCharacter(char);
+      else { playSFX('hit'); sendToast('Escapou!', `${char.name} pulou no portal! Tente lutar na próxima.`, 'warn', '💨'); }
+    }
+
+    function recruitCharacter(char) {
+      const isNew = !appState.recruitedChars[char.id];
+      appState.recruitedChars[char.id] = { recruitedAt: Date.now(), wins: (appState.recruitedChars[char.id]?.wins || 0) + 1 };
+      saveState(); updateHUD(); renderGarage();
+      playSFX('portal');
+      addXP(isNew ? 250 : 120, isNew ? `Recrutou ${char.name} para o Elenco!` : `Treino com ${char.name} concluído!`);
+    }
+
+    function updatePortalHUD() {
+      document.getElementById('map-explored-pct').textContent = `${((exploredSet.size / (FOG_GRID*FOG_GRID))*100).toFixed(1)}%`;
+      const sec = SECTORS.find(s => playerWorld.x >= s.x && playerWorld.x <= s.x+s.w && playerWorld.y >= s.y && playerWorld.y <= s.y+s.h) || SECTORS[0];
+      document.getElementById('map-sector-name').textContent = sec.name;
+      let near = null, minD = Infinity;
+      rifts.forEach(r => { const d = Math.hypot(r.x - playerWorld.x, r.y - playerWorld.y); if (d < minD) { minD = d; near = r; } });
+      if (near) {
+        const m = Math.round(minD * 0.5);
+        const deg = Math.atan2(near.y - playerWorld.y, near.x - playerWorld.x) * (180 / Math.PI);
+        document.getElementById('map-nearest-dist').textContent = `${m}m`;
+        document.getElementById('compass-label').textContent = `${near.type==='char'?'🌟':'🟢'} ${m}m`;
+        document.getElementById('compass-arrow').style.transform = `rotate(${deg}deg)`;
+      }
+    }
+
+    function resizePortalCanvas() {
+      if (!portalCanvas) return;
+      const r = portalCanvas.parentElement.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) { portalCanvas.width = r.width; portalCanvas.height = r.height; }
+    }
+
+    function toggleFullscreenMap() {
+      isFullscreen = !isFullscreen;
+      document.getElementById('portal-map-wrapper').classList.toggle('map-fullscreen', isFullscreen);
+      document.getElementById('btn-toggle-fullscreen').textContent = isFullscreen ? '✕ Sair' : '⛶ Tela Cheia';
+      setTimeout(resizePortalCanvas, 40);
+    }
+
+    function setMapMode(mode) {
+      mapMode = mode;
+      const simBtn = document.getElementById('btn-mode-sim');
+      const gpsBtn = document.getElementById('btn-mode-gps');
+      const banner = document.getElementById('gps-status-banner');
+      const dpad = document.getElementById('floating-dpad');
+      if (mode === 'sim') {
+        simBtn.style.background = 'var(--accent)'; simBtn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-black text-space';
+        gpsBtn.style.background = ''; gpsBtn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-300';
+        dpad.classList.remove('hidden'); banner.classList.add('hidden');
+        try { if (gpsWatchId !== null && navigator.geolocation) navigator.geolocation.clearWatch(gpsWatchId); } catch (e) {}
+        gpsWatchId = null;
+      } else {
+        gpsBtn.style.background = 'var(--accent)'; gpsBtn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-black text-space';
+        simBtn.style.background = ''; simBtn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-300';
+        dpad.classList.add('hidden'); banner.classList.remove('hidden');
+        if (!navigator.geolocation) { banner.textContent = '⚠️ GPS indisponível neste navegador. Use o Modo Simulação!'; return; }
+        banner.textContent = '📡 Conectando ao GPS real...';
+        try {
+          gpsWatchId = navigator.geolocation.watchPosition(pos => {
+            const { latitude, longitude } = pos.coords;
+            if (!gpsOrigin) gpsOrigin = { lat: latitude, lng: longitude };
+            playerWorld.x = Math.max(40, Math.min(WORLD_SIZE-40, 1200 + (longitude - gpsOrigin.lng) * 180000));
+            playerWorld.y = Math.max(40, Math.min(WORLD_SIZE-40, 1200 - (latitude - gpsOrigin.lat) * 180000));
+            banner.textContent = `📡 GPS Ativo (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`;
+            revealFogAt(playerWorld.x, playerWorld.y); checkRiftCollisions(); updatePortalHUD();
+          }, () => { banner.textContent = '⚠️ Permissão de GPS negada. Volte ao Modo Simulação!'; }, { enableHighAccuracy: true });
+        } catch (e) { banner.textContent = '⚠️ Erro ao acessar GPS.'; }
+      }
+    }
+
+    function drawPortalWorld() {
+      if (!portalCtx || !portalCanvas || portalCanvas.width === 0) return;
+      const w = portalCanvas.width, h = portalCanvas.height;
+      const dim = getActiveDim();
+
+      if (mapMode === 'sim' && targetWorld) {
+        const dx = targetWorld.x - playerWorld.x, dy = targetWorld.y - playerWorld.y, dist = Math.hypot(dx, dy);
+        if (dist < 6) targetWorld = null;
+        else {
+          playerWorld.x = Math.max(30, Math.min(WORLD_SIZE-30, playerWorld.x + (dx/dist)*5.8));
+          playerWorld.y = Math.max(30, Math.min(WORLD_SIZE-30, playerWorld.y + (dy/dist)*5.8));
+          revealFogAt(playerWorld.x, playerWorld.y); checkRiftCollisions(); updatePortalHUD();
+        }
+      }
+
+      portalAngle += 0.05;
+      portalCtx.fillStyle = '#050811'; portalCtx.fillRect(0, 0, w, h);
+      portalCtx.save();
+      portalCtx.translate(w/2, h/2); portalCtx.scale(cameraZoom, cameraZoom); portalCtx.translate(-playerWorld.x, -playerWorld.y);
+
+      SECTORS.forEach(s => {
+        portalCtx.fillStyle = s.bg; portalCtx.fillRect(s.x, s.y, s.w, s.h);
+        portalCtx.strokeStyle = 'rgba(255,255,255,0.06)'; portalCtx.lineWidth = 1;
+        for (let gx = s.x; gx <= s.x+s.w; gx += 100) { portalCtx.beginPath(); portalCtx.moveTo(gx, s.y); portalCtx.lineTo(gx, s.y+s.h); portalCtx.stroke(); }
+        for (let gy = s.y; gy <= s.y+s.h; gy += 100) { portalCtx.beginPath(); portalCtx.moveTo(s.x, gy); portalCtx.lineTo(s.x+s.w, gy); portalCtx.stroke(); }
+        portalCtx.fillStyle = 'rgba(255,255,255,0.14)'; portalCtx.font = '900 20px Inter, sans-serif';
+        portalCtx.fillText(s.name.toUpperCase(), s.x + 24, s.y + 42);
+      });
+
+      const halfW = (w/2)/cameraZoom + CELL_SIZE*2, halfH = (h/2)/cameraZoom + CELL_SIZE*2;
+      const minGX = Math.max(0, Math.floor((playerWorld.x - halfW)/CELL_SIZE)), maxGX = Math.min(FOG_GRID-1, Math.ceil((playerWorld.x + halfW)/CELL_SIZE));
+      const minGY = Math.max(0, Math.floor((playerWorld.y - halfH)/CELL_SIZE)), maxGY = Math.min(FOG_GRID-1, Math.ceil((playerWorld.y + halfH)/CELL_SIZE));
+
+      for (let gx = minGX; gx <= maxGX; gx++) for (let gy = minGY; gy <= maxGY; gy++) {
+        if (!exploredSet.has(`${gx},${gy}`)) {
+          portalCtx.fillStyle = `rgba(${dim.fog}, 0.45)`;
+          portalCtx.fillRect(gx*CELL_SIZE, gy*CELL_SIZE, CELL_SIZE+0.8, CELL_SIZE+0.8);
+        }
+      }
+
+      const pulseActive = Date.now() < radarPulseUntil;
+      if (pulseActive) {
+        const prog = 1 - (radarPulseUntil - Date.now()) / 3500;
+        portalCtx.strokeStyle = dim.accent2; portalCtx.lineWidth = 4;
+        portalCtx.beginPath(); portalCtx.arc(playerWorld.x, playerWorld.y, prog * 680, 0, Math.PI*2); portalCtx.stroke();
+      }
+
+      rifts.forEach(r => {
+        const dist = Math.hypot(r.x - playerWorld.x, r.y - playerWorld.y);
+        const visible = exploredSet.has(`${Math.floor(r.x/CELL_SIZE)},${Math.floor(r.y/CELL_SIZE)}`) || dist < 240 || pulseActive;
+        if (!visible) return;
+        const col = r.type === 'char' ? '#facc15' : dim.accent;
+        portalCtx.save(); portalCtx.translate(r.x, r.y); portalCtx.rotate(portalAngle);
+        const g = portalCtx.createRadialGradient(0,0,2,0,0, r.type==='char'?26:20);
+        g.addColorStop(0,'#fff'); g.addColorStop(0.5, col); g.addColorStop(1,'rgba(0,0,0,0)');
+        portalCtx.fillStyle = g; portalCtx.beginPath(); portalCtx.arc(0,0, r.type==='char'?26:20, 0, Math.PI*2); portalCtx.fill();
+        portalCtx.restore();
+      });
+
+      portalCtx.fillStyle = dim.accent2; portalCtx.strokeStyle = '#fff'; portalCtx.lineWidth = 3;
+      portalCtx.beginPath(); portalCtx.arc(playerWorld.x, playerWorld.y, 8, 0, Math.PI*2); portalCtx.fill(); portalCtx.stroke();
+      portalCtx.restore();
+    }
+
+    function portalLoop() {
+      if (appState.activeTab === 'portal') drawPortalWorld();
+      requestAnimationFrame(portalLoop);
+    }
+
+    // =========================================================================
+    // 9. GARAGEM (FUSÃO + FORJA + ÁLBUM 36 + ELENCO 20)
+    // =========================================================================
+    let fusionSelection = [null, null];
+
+    function renderGarage() {
+      [0, 1].forEach(idx => {
+        const slot = document.getElementById(`fusion-slot-${idx+1}`);
+        const card = appState.scannedItems.find(c => c.id === fusionSelection[idx]);
+        if (!card) slot.innerHTML = `<span class="text-2xl mb-1">➕</span><span class="text-xs font-bold text-slate-400">Selecionar Carta ${idx+1}</span>`;
+        else slot.innerHTML = `<div class="text-[10px] font-black text-amber-300 uppercase">${card.raridade}</div><div class="text-xs font-black text-white line-clamp-2 mt-1">${escapeHTML(card.objetoReal)}</div><div class="text-[10px] text-slate-400 mt-1">⚡${card.stats?.anomalia||50} • 🔋${card.stats?.energia||50}</div>`;
+      });
+
+      const totalRelics = Object.values(appState.relics).reduce((a, b) => a + b, 0);
+      document.getElementById('forge-available-count').textContent = `${totalRelics} disponíveis`;
+
+      const unique = getUniqueRelicsCount(), pct = Math.round((unique / 36) * 100);
+      document.getElementById('album-progress-text').textContent = `${unique} / 36 (${pct}%)`;
+      document.getElementById('album-progress-bar').style.width = `${pct}%`;
+      document.getElementById('album-grid').innerHTML = RELICS_CATALOG.map(r => {
+        const count = appState.relics[r.id] || 0;
+        if (!count) return `<div class="bg-space/70 border border-slate-800 rounded-xl p-2.5 text-center opacity-55"><div class="text-2xl">❓</div><div class="text-[10px] font-bold text-slate-500 mt-1">???</div></div>`;
+        return `<div class="relative bg-space/95 border border-slate-700 rounded-xl p-2.5 text-center">
+          ${count > 1 ? `<span class="absolute top-1 right-1 px-1 rounded bg-slate-800 text-[9px] font-black" style="color:var(--accent)">x${count}</span>` : ''}
+          <div class="text-2xl">${r.icon}</div><div class="text-[10px] font-extrabold text-white line-clamp-2 mt-1">${escapeHTML(r.name)}</div>
+        </div>`;
+      }).join('');
+
+      const recCount = Object.keys(appState.recruitedChars).length;
+      document.getElementById('chars-progress-text').textContent = `${recCount} / 20`;
+      document.getElementById('chars-grid').innerHTML = CHARACTERS_CATALOG.map(ch => {
+        const owned = Boolean(appState.recruitedChars[ch.id]);
+        const equipped = appState.equippedPartner === ch.id;
+        if (!owned) {
+          return `<div class="bg-space/70 border border-slate-800 rounded-2xl p-3 text-center opacity-55 flex flex-col items-center gap-1">
+            <div class="w-14 h-14 rounded-full bg-slate-900 border-2 border-slate-700 flex items-center justify-center text-2xl">❓</div>
+            <div class="text-[11px] font-black text-slate-500">???</div>
+            <div class="text-[9px] text-slate-500">Fenda Dourada</div>
+          </div>`;
+        }
+        return `<div class="bg-space/95 border-2 ${equipped ? 'border-amber-400' : 'border-slate-700'} rounded-2xl p-2.5 text-center flex flex-col items-center justify-between gap-1.5">
+          ${getCharacterSVG(ch.id, 'w-14 h-14')}
+          <div class="text-[11px] font-black text-white leading-tight">${ch.name}</div>
+          <div class="text-[9px] text-emerald-300 font-bold leading-tight">${ch.passive}</div>
+          <div class="flex gap-1 w-full pt-1">
+            <button type="button" onclick="equipPartner('${ch.id}')" class="flex-1 py-1 rounded-lg text-[10px] font-black ${equipped ? 'bg-amber-400 text-space' : 'bg-slate-800 text-slate-200'}">${equipped ? '★ Ativo' : 'Equipar'}</button>
+            <button type="button" onclick="startCharBattleFromRift('${ch.id}')" class="px-2 py-1 rounded-lg bg-rose-600/80 text-white text-[10px] font-black">⚔️</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function openCardPickerModal(slotNum) {
+      if (appState.scannedItems.length < 2) {
+        sendToast('Bancada da Garagem', 'Escaneie pelo menos 2 cartas para fundir!', 'warn', '⚗️');
+        return;
+      }
+      const list = appState.scannedItems.map(c => `
+        <button type="button" onclick="pickFusionCard(${slotNum}, '${c.id}')" class="w-full text-left p-2.5 rounded-xl bg-space border border-slate-700 flex items-center justify-between">
+          <div><div class="text-xs font-black text-white">${escapeHTML(c.objetoReal)}</div><div class="text-[10px] text-slate-400">${c.raridade} • ⚡${c.stats?.anomalia||50}</div></div>
+          <span class="text-xs font-bold" style="color:var(--accent)">Escolher</span>
+        </button>`).join('');
+      openModal(`<div class="bg-panel border border-slate-700 rounded-2xl p-4 space-y-2"><h3 class="text-sm font-black text-white">Escolha a Carta ${slotNum}</h3><div class="space-y-1.5 max-h-72 overflow-y-auto">${list}</div></div>`);
+    }
+
+    function pickFusionCard(slotNum, id) { fusionSelection[slotNum - 1] = id; closeModal(); renderGarage(); }
+
+    function fuseSelectedCards() {
+      const [id1, id2] = fusionSelection;
+      if (!id1 || !id2 || id1 === id2) { sendToast('Fusão', 'Selecione 2 cartas diferentes!', 'warn', '⚗️'); return; }
+      const c1 = appState.scannedItems.find(c => c.id === id1), c2 = appState.scannedItems.find(c => c.id === id2);
+      if (!c1 || !c2) return;
+      playSFX('portal');
+      const rIdx = Math.min(RARITY_ORDER.length - 1, Math.max(RARITY_ORDER.indexOf(c1.raridade), RARITY_ORDER.indexOf(c2.raridade)) + 1);
+      const newRarity = RARITY_ORDER[rIdx];
+      const fused = buildCard({ realName: `${c1.objetoReal} + ${c2.objetoReal}`, category: 'tech', thumb: c1.thumb, fusedThumb2: c2.thumb, forcedRarity: newRarity, isFused: true });
+      fused.stats = {
+        anomalia: Math.min(140, Math.round(((c1.stats?.anomalia||50) + (c2.stats?.anomalia||50)) * 0.68)),
+        energia: Math.min(130, Math.round(((c1.stats?.energia||50) + (c2.stats?.energia||50)) * 0.68)),
+        raridade: Math.min(130, Math.round(((c1.stats?.raridade||50) + (c2.stats?.raridade||50)) * 0.68))
+      };
+      appState.scannedItems = appState.scannedItems.filter(c => c.id !== id1 && c.id !== id2);
+      appState.scannedItems.unshift(fused);
+      fusionSelection = [null, null];
+      saveState(); addXP(220, `Invenção Absurda (${newRarity}) forjada!`);
+      renderEncyclopedia(); renderGarage(); openCardModal(fused.id);
+    }
+
+    function forgeRelics() {
+      const entries = Object.entries(appState.relics).filter(([, c]) => c > 0);
+      if (entries.reduce((s, [, c]) => s + c, 0) < 3) { sendToast('Forja', 'Colete pelo menos 3 relíquias no Mapa!', 'warn', '🔥'); return; }
+      let rem = 3;
+      entries.sort((a, b) => b[1] - a[1]);
+      for (const [rid] of entries) while (rem > 0 && appState.relics[rid] > 1) { appState.relics[rid]--; rem--; }
+      for (const [rid] of entries) while (rem > 0 && appState.relics[rid] > 0) { appState.relics[rid]--; rem--; }
+      const high = RELICS_CATALOG.filter(r => ['Raro', 'Épico', 'Nível Cidadela'].includes(r.rarity));
+      collectRelic(high[Math.floor(Math.random() * high.length)]);
+    }
+
+    function equipPartner(charId) {
+      appState.equippedPartner = charId; saveState(); renderGarage(); renderArenaLobby();
+      sendToast('Parceiro Equipado!', `${CHARACTERS_CATALOG.find(c => c.id === charId)?.name} pronto para a Arena!`, 'portal', '★');
+    }
+
+    // =========================================================================
+    // 10. ARENA DA CIDADELA (6 BOSSES + PRESIDENTE EVIL MORTY COM CABELO!)
+    // =========================================================================
+    const LOAN_CARDS = [
+      { id:'loan1', objetoReal:'Arma de Portais (Garagem)', originDim:'c137', stats:{ anomalia:68, energia:62, raridade:65 } },
+      { id:'loan2', objetoReal:'Nave da Garagem (Garagem)', originDim:'microverso', stats:{ anomalia:58, energia:74, raridade:55 } },
+      { id:'loan3', objetoReal:'Meeseeks Tático (Garagem)', originDim:'cidadela', stats:{ anomalia:62, energia:58, raridade:60 } }
+    ];
+
+    const BOSS_LADDER = [
+      { id: 'boss_grom',      avatar: 'boss_grom',      title: '1. Oficial Gromflomita',    hp: 105, atk: 16, quote: 'Pare em nome da Federação Galáctica!' },
+      { id: 'boss_drone',     avatar: 'boss_drone',     title: '2. Drone da Federação',     hp: 135, atk: 20, quote: 'BIP-BOP. Anomalia detectada!' },
+      { id: 'boss_cromulon',  avatar: 'boss_cromulon',  title: '3. Cabeça Cromulon',        hp: 165, atk: 25, quote: 'SHOW ME WHAT YOU GOT!' },
+      { id: 'nimbus',         avatar: 'nimbus',         title: '4. Sr. Nimbus',             hp: 190, atk: 27, quote: 'Eu controlo os oceanos!' },
+      { id: 'boss_prime',     avatar: 'boss_prime',     title: '5. Rick Prime (Holograma)', hp: 230, atk: 33, quote: 'Você nem chegou perto do meu nível.' },
+      { id: 'boss_evilmorty', avatar: 'boss_evilmorty', title: '6. Presidente Evil Morty',  hp: 280, atk: 38, quote: 'A Cidadela inteira responde a mim.' }
+    ];
+
+    let selectedDeckIds = [], battleState = null;
+
+    function getAvailableDeckCards() {
+      const owned = appState.scannedItems.slice(0, 30);
+      return owned.length >= 3 ? owned : [...owned, ...LOAN_CARDS.slice(0, 3 - owned.length)];
+    }
+
+    function autoPickDeck() {
+      const pool = [...getAvailableDeckCards()].sort((a, b) => (b.stats?.anomalia || 50) - (a.stats?.anomalia || 50));
+      selectedDeckIds = pool.slice(0, 3).map(c => c.id);
+      renderArenaLobby();
+    }
+
+    function renderArenaLobby() {
+      document.getElementById('arena-wins-count').textContent = appState.battlesWon || 0;
+      const partner = CHARACTERS_CATALOG.find(c => c.id === appState.equippedPartner);
+      document.getElementById('arena-partner-banner').innerHTML = partner
+        ? `${getCharacterSVG(partner.id, 'w-11 h-11')}<div class="min-w-0"><div class="text-xs font-black text-white">★ Parceiro: ${partner.name}</div><div class="text-[11px] text-emerald-300 font-bold">${partner.passive}</div></div>`
+        : `<div class="text-2xl">👾</div><div class="text-xs text-slate-400">Equipe um Parceiro na aba Garagem → Elenco!</div>`;
+
+      const pool = getAvailableDeckCards();
+      if (!selectedDeckIds.length) selectedDeckIds = pool.slice(0, 3).map(c => c.id);
+
+      document.getElementById('arena-deck-slots').innerHTML = selectedDeckIds.map(id => {
+        const c = pool.find(x => x.id === id) || LOAN_CARDS[0];
+        const d = DIMENSIONS[c.originDim] || DIMENSIONS.c137;
+        return `<div class="rounded-xl p-2 text-center ${d.frameClass}">
+          <div class="text-[10px] font-black text-white line-clamp-1">${escapeHTML(c.objetoReal)}</div>
+          <div class="text-[9px] text-slate-300 mt-0.5">⚡${c.stats?.anomalia||55} • 🔋${c.stats?.energia||55}</div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('boss-ladder-grid').innerHTML = BOSS_LADDER.map(b => {
+        const beaten = appState.bossesDefeated.includes(b.id);
+        return `<button type="button" onclick="startBossBattle('${b.id}')" class="bg-space/90 border ${beaten ? 'border-emerald-500/50' : 'border-slate-700'} rounded-2xl p-2.5 flex flex-col items-center text-center gap-1 active:scale-95">
+          ${getCharacterSVG(b.avatar, 'w-14 h-14')}
+          <div class="text-[10px] font-black text-white leading-tight">${b.title}</div>
+          <div class="text-[9px] font-bold ${beaten ? 'text-emerald-400' : 'text-rose-400'}">${beaten ? '✓ Derrotado' : `HP ${b.hp}`}</div>
+        </button>`;
+      }).join('');
+    }
+
+    function startCharBattleFromRift(charId) {
+      closeModal();
+      const ch = CHARACTERS_CATALOG.find(c => c.id === charId);
+      if (!ch) return;
+      switchTab('citadel');
+      beginBattle({ name: ch.name, avatar: ch.id, hp: ch.hp, atk: ch.atk, quote: ch.quote, recruitChar: ch, bossId: null });
+    }
+
+    function startBossBattle(bossId) {
+      const b = BOSS_LADDER.find(x => x.id === bossId);
+      if (!b) return;
+      beginBattle({ name: b.title, avatar: b.avatar, hp: b.hp, atk: b.atk, quote: b.quote, recruitChar: null, bossId: b.id });
+    }
+
+    function startQuickBattle() {
+      const ch = CHARACTERS_CATALOG[Math.floor(Math.random() * CHARACTERS_CATALOG.length)];
+      beginBattle({ name: `Variante ${ch.name}`, avatar: ch.id, hp: ch.hp, atk: ch.atk, quote: ch.quote, recruitChar: null, bossId: null });
+    }
+
+    function beginBattle(enemy) {
+      const pool = getAvailableDeckCards();
+      if (!selectedDeckIds.length) selectedDeckIds = pool.slice(0, 3).map(c => c.id);
+      const partner = CHARACTERS_CATALOG.find(c => c.id === appState.equippedPartner);
+      const hpMult = partner?.bonusType === 'hp' ? 1 + partner.bonusVal : 1;
+
+      const team = selectedDeckIds.map(id => {
+        const c = pool.find(x => x.id === id) || LOAN_CARDS[0];
+        const maxHp = Math.round((80 + (c.stats?.energia || 50) * 1.1) * hpMult);
+        return { ...c, maxHp, hp: maxHp, shield: 0 };
+      });
+
+      battleState = { enemy: { ...enemy, maxHp: enemy.hp }, team, activeIdx: 0, charge: 0, partnerUsed: false, busy: false, partner };
+      document.getElementById('arena-lobby').classList.add('hidden');
+      document.getElementById('arena-battle').classList.remove('hidden');
+      document.getElementById('battle-log').innerHTML = `<div>🌀 Batalha iniciada contra <strong>${escapeHTML(enemy.name)}</strong>!</div>`;
+      renderBattleUI();
+    }
+
+    function addBattleLog(html) {
+      const log = document.getElementById('battle-log');
+      const d = document.createElement('div'); d.innerHTML = html; log.prepend(d);
+    }
+
+    function renderBattleUI() {
+      if (!battleState) return;
+      const { enemy, team, activeIdx, charge, partnerUsed, partner } = battleState;
+      const cur = team[activeIdx];
+      const origDim = DIMENSIONS[cur.originDim] || DIMENSIONS.c137;
+
+      document.getElementById('battle-enemy-avatar').innerHTML = getCharacterSVG(enemy.avatar, 'w-16 h-16');
+      document.getElementById('battle-enemy-name').textContent = enemy.name;
+      document.getElementById('battle-enemy-hp-text').textContent = `${Math.max(0, enemy.hp)}/${enemy.maxHp}`;
+      document.getElementById('battle-enemy-hp-bar').style.width = `${Math.max(0, (enemy.hp/enemy.maxHp)*100)}%`;
+      document.getElementById('battle-enemy-quote').textContent = `"${enemy.quote}"`;
+
+      const pBox = document.getElementById('battle-player-box');
+      pBox.className = `rounded-2xl p-3 space-y-2 ${origDim.frameClass}`;
+      document.getElementById('battle-player-name').textContent = `${cur.objetoReal} (${activeIdx+1}/${team.length})`;
+      document.getElementById('battle-player-stats').textContent = `ANO ${cur.stats?.anomalia||50} • ENE ${cur.stats?.energia||50} • ${origDim.badge}`;
+      document.getElementById('battle-player-hp-text').textContent = `${Math.max(0, cur.hp)}/${cur.maxHp}`;
+      document.getElementById('battle-player-shield-text').textContent = `🛡️ ${cur.shield}`;
+      document.getElementById('battle-player-hp-bar').style.width = `${Math.max(0, (cur.hp/cur.maxHp)*100)}%`;
+
+      document.getElementById('battle-charge-text').textContent = `${charge}%`;
+      document.getElementById('battle-charge-bar').style.width = `${charge}%`;
+
+      const ultBtn = document.getElementById('btn-act-ultimate');
+      if (charge >= 100) {
+        ultBtn.disabled = false;
+        ultBtn.className = 'py-2.5 px-2.5 rounded-xl font-black text-xs text-space animate-pulse active:scale-95';
+        ultBtn.style.background = 'linear-gradient(90deg, var(--accent), var(--accent2))';
+        ultBtn.textContent = '🌀 DISPARO DE PORTAL!';
+      } else {
+        ultBtn.disabled = true; ultBtn.style.background = '';
+        ultBtn.className = 'py-2.5 px-2.5 rounded-xl bg-slate-800 text-slate-500 font-black text-xs';
+        ultBtn.textContent = `🌀 Portal (${charge}%)`;
+      }
+
+      const partBtn = document.getElementById('btn-act-partner');
+      partBtn.disabled = !partner || partnerUsed;
+      partBtn.className = !partner || partnerUsed
+        ? 'py-2.5 px-2.5 rounded-xl bg-slate-800 text-slate-500 font-black text-xs'
+        : 'py-2.5 px-2.5 rounded-xl bg-amber-500/20 border border-amber-400/60 text-amber-200 font-black text-xs active:scale-95';
+      partBtn.textContent = partner ? (partnerUsed ? '★ Usado' : `★ ${partner.name.split(' ')[0]}`) : '★ Sem Parceiro';
+    }
+
+    function playerBattleAction(action) {
+      if (!battleState || battleState.busy) return;
+      const { enemy, team, activeIdx, partner } = battleState;
+      const cur = team[activeIdx];
+
+      if (action === 'swap') {
+        const nextIdx = team.findIndex((c, i) => i !== activeIdx && c.hp > 0);
+        if (nextIdx === -1) { sendToast('Arena', 'Nenhuma outra carta viva!', 'warn', '🔄'); return; }
+        battleState.activeIdx = nextIdx;
+        addBattleLog(`🔄 Trocou para <strong>${escapeHTML(team[nextIdx].objetoReal)}</strong>!`);
+        renderBattleUI(); return;
+      }
+
+      battleState.busy = true;
+      const arenaBoost = appState.dimension === 'cidadela' ? 1.15 : 1;
+      const atkMult = (appState.dimension === 'cronenberg' ? 1.2 : 1) * (partner?.bonusType === 'atk' ? 1 + partner.bonusVal : 1) * arenaBoost;
+      const chargeStep = (appState.dimension === 'microverso' ? 45 : 34) + (partner?.bonusType === 'charge' ? partner.bonusVal : 0);
+
+      if (action === 'attack') {
+        const isCrit = Math.random() < (0.14 + (partner?.bonusType === 'crit' ? partner.bonusVal : 0));
+        const dmg = Math.round(((cur.stats?.anomalia || 50) * 0.45 + 10) * atkMult * (isCrit ? 1.6 : 1));
+        enemy.hp -= dmg;
+        battleState.charge = Math.min(100, battleState.charge + chargeStep);
+        playSFX('hit'); triggerHitAnim('battle-enemy-box');
+        addBattleLog(`⚡ Ataque causou <strong>${dmg}</strong>${isCrit ? ' <strong>CRÍTICO!</strong>' : ''}!`);
+      } else if (action === 'shield') {
+        const sh = Math.round(((cur.stats?.energia || 50) * 0.42 + 14) * (partner?.bonusType === 'shield' ? 1 + partner.bonusVal : 1));
+        const heal = Math.round(cur.maxHp * 0.16);
+        cur.shield += sh; cur.hp = Math.min(cur.maxHp, cur.hp + heal);
+        battleState.charge = Math.min(100, battleState.charge + 28);
+        playSFX('scan');
+        addBattleLog(`🛡️ Escudo <strong>+${sh}</strong> e cura <strong>+${heal} HP</strong>!`);
+      } else if (action === 'ultimate' && battleState.charge >= 100) {
+        const dmg = Math.round(((cur.stats?.anomalia || 50) + (cur.stats?.raridade || 50)) * 0.68 * atkMult);
+        enemy.hp -= dmg; battleState.charge = 0;
+        playSFX('portal'); triggerHitAnim('battle-enemy-box');
+        addBattleLog(`🌀 <strong>DISPARO DE PORTAL!</strong> Dano massivo de <strong>${dmg}</strong>!`);
+      } else if (action === 'partner' && partner && !battleState.partnerUsed) {
+        battleState.partnerUsed = true;
+        const dmg = Math.round(partner.atk * 1.45 * arenaBoost);
+        enemy.hp -= dmg; cur.shield += 20;
+        playSFX('portal'); triggerHitAnim('battle-enemy-box');
+        addBattleLog(`★ <strong>${partner.name}</strong> usou golpe especial: <strong>${dmg}</strong> de dano + 20 Escudo!`);
+      }
+
+      renderBattleUI();
+      if (enemy.hp <= 0) { finishBattle(true); return; }
+
+      setTimeout(() => {
+        const eDmg = Math.max(8, Math.round(enemy.atk * (0.85 + Math.random() * 0.3)));
+        let rem = eDmg;
+        if (cur.shield > 0) { const ab = Math.min(cur.shield, rem); cur.shield -= ab; rem -= ab; }
+        cur.hp -= rem;
+        playSFX('hit'); triggerHitAnim('battle-player-box');
+        addBattleLog(`💥 ${escapeHTML(enemy.name)} atacou causando <strong>${rem}</strong> de dano!`);
+
+        if (cur.hp <= 0) {
+          const aliveIdx = team.findIndex(c => c.hp > 0);
+          if (aliveIdx === -1) { finishBattle(false); return; }
+          battleState.activeIdx = aliveIdx;
+          addBattleLog(`⚠️ Carta derrotada! Entrou <strong>${escapeHTML(team[aliveIdx].objetoReal)}</strong>!`);
+        }
+        battleState.busy = false; renderBattleUI();
+      }, 600);
+    }
+
+    function triggerHitAnim(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('animate-hit'); void el.offsetWidth; el.classList.add('animate-hit');
+    }
+
+    function finishBattle(victory) {
+      const { enemy } = battleState;
+      document.getElementById('arena-battle').classList.add('hidden');
+      document.getElementById('arena-lobby').classList.remove('hidden');
+
+      if (victory) {
+        appState.battlesWon = (appState.battlesWon || 0) + 1;
+        if (enemy.bossId && !appState.bossesDefeated.includes(enemy.bossId)) appState.bossesDefeated.push(enemy.bossId);
+        saveState(); playSFX('portal');
+        addXP(260, `Vitória contra ${enemy.name}!`);
+        if (enemy.recruitChar) recruitCharacter(enemy.recruitChar);
+        if (Math.random() < 0.5) {
+          const r = RELICS_CATALOG[Math.floor(Math.random() * RELICS_CATALOG.length)];
+          appState.relics[r.id] = (appState.relics[r.id] || 0) + 1; saveState();
+          sendToast('Saque de Batalha!', `Você ganhou a relíquia ${r.icon} ${r.name}!`, 'portal', '🏆');
+        }
+      } else {
+        sendToast('Derrota na Arena', 'Funda cartas na Garagem ou troque de dimensão e tente de novo!', 'danger', '💀');
+      }
+      battleState = null; updateHUD(); renderArenaLobby(); renderGarage();
+    }
+
+    // =========================================================================
+    // 11. BACKUP VAULT, RESET, MODALS, NAVIGATION & INIT
+    // =========================================================================
+    function openBackupModal() {
+      playSFX('click');
+      let code = '';
+      try { code = btoa(unescape(encodeURIComponent(JSON.stringify(appState)))); } catch (e) {}
+      openModal(`
+        <div class="bg-panel border border-slate-700 rounded-2xl p-4 space-y-3">
+          <h3 class="text-base font-black text-white">💾 Cofre de Backup</h3>
+          <p class="text-xs text-slate-400">Copie seu Código Dimensional para guardar no Bloco de Notas, ou cole um código salvo para restaurar.</p>
+          <textarea id="backup-textarea" rows="4" class="w-full p-2.5 rounded-xl bg-space border border-slate-700 text-[10px] font-mono text-emerald-300">${code}</textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="copyBackupCode()" class="py-2.5 rounded-xl font-black text-xs text-space" style="background:var(--accent)">📋 Copiar Código</button>
+            <button type="button" onclick="importBackupCode()" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-extrabold text-xs">📥 Restaurar Save</button>
+          </div>
+        </div>`);
+    }
+
+    function copyBackupCode() {
+      const ta = document.getElementById('backup-textarea'); ta.select();
+      try { document.execCommand('copy'); sendToast('Backup Copiado!', 'Guarde no Bloco de Notas.', 'portal', '💾'); } catch (e) {}
+    }
+
+    function importBackupCode() {
+      try {
+        const raw = document.getElementById('backup-textarea').value.trim();
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        if (!parsed || typeof parsed.xp !== 'number') throw new Error();
+        appState = { ...cloneDefault(), ...parsed };
+        appState.scannedItems = normalizeCards(appState.scannedItems);
+        exploredSet = new Set(appState.exploredCells || []);
+        saveState(); applyDimensionTheme(false); updateHUD(); renderGarage(); renderArenaLobby(); closeModal();
+        sendToast('Save Restaurado!', 'Progresso carregado com sucesso!', 'portal', '✅');
+      } catch (e) { sendToast('Código Inválido', 'Verifique se copiou o código completo.', 'danger', '⚠️'); }
+    }
+
+    function openResetModal() {
+      playSFX('click');
+      openModal(`
+        <div class="bg-panel border border-rose-500/50 rounded-2xl p-4 space-y-3 text-center">
+          <div class="text-3xl">⚠️</div>
+          <h3 class="text-base font-black text-white">Resetar Progresso?</h3>
+          <p class="text-xs text-slate-300">Isso apagará seu XP, cartas, Meeseeks, relíquias e personagens deste navegador.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="closeModal()" class="py-2.5 rounded-xl bg-slate-800 text-white font-bold text-xs">Cancelar</button>
+            <button type="button" onclick="confirmReset()" class="py-2.5 rounded-xl bg-rose-600 text-white font-black text-xs">Sim, Resetar</button>
+          </div>
+        </div>`);
+    }
+
+    function confirmReset() {
+      appState = cloneDefault();
+      exploredSet = new Set();
+      saveState();
+      closeModal();
+      applyDimensionTheme(false);
+      updateHUD();
+      renderEncyclopedia();
+      renderMeeseeksList();
+      renderGarage();
+      renderArenaLobby();
+      sendToast('Console Resetado', 'Nova linha do tempo iniciada!', 'warn', '🌀');
+    }
+
+    function openModal(html) { document.getElementById('app-modal-content').innerHTML = html; document.getElementById('app-modal').classList.remove('hidden'); }
+    function closeModal() { document.getElementById('app-modal').classList.add('hidden'); }
+
+    function switchTab(tab) {
+      appState.activeTab = tab; saveState(); playSFX('click');
+      ['scanner', 'meeseeks', 'portal', 'garage', 'citadel'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab));
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.style.color = active ? 'var(--accent)' : '';
+        b.style.borderColor = active ? 'var(--accent)' : 'transparent';
+        b.classList.toggle('bg-slate-800/80', active);
+      });
+      if (tab === 'portal') setTimeout(resizePortalCanvas, 50);
+      if (tab === 'garage') renderGarage();
+      if (tab === 'citadel') renderArenaLobby();
+    }
+
+    function switchGarageSub(sub) {
+      playSFX('click');
+      ['fusion', 'album', 'chars'].forEach(s => document.getElementById(`garage-sub-${s}`).classList.toggle('hidden', s !== sub));
+      document.querySelectorAll('.gsub-btn').forEach(b => {
+        const active = b.dataset.gsub === sub;
+        b.style.background = active ? 'var(--accent)' : '';
+        b.className = `gsub-btn py-2 px-2 rounded-xl text-[11px] sm:text-xs ${active ? 'font-black text-space' : 'font-bold text-slate-300'}`;
+      });
+      renderGarage();
+    }
+
+    window.onload = function () {
+      applyDimensionTheme(false);
+      updateHUD();
+      try { if ('speechSynthesis' in window) window.speechSynthesis.getVoices(); } catch (e) {}
+
+      // Header buttons
+      document.getElementById('btn-open-dimensions').addEventListener('click', openDimensionModal);
+      document.getElementById('btn-open-backup').addEventListener('click', openBackupModal);
+      document.getElementById('btn-open-reset').addEventListener('click', openResetModal);
+      document.getElementById('btn-toggle-sfx').addEventListener('click', () => { appState.sfxEnabled = !appState.sfxEnabled; saveState(); updateHUD(); });
+      document.getElementById('btn-toggle-voice').addEventListener('click', () => { appState.voiceEnabled = !appState.voiceEnabled; saveState(); updateHUD(); });
+      document.getElementById('btn-header-notif').addEventListener('click', () => {
+        try { if ('Notification' in window) Notification.requestPermission(); } catch (e) {}
+        sendToast('Sr. Meeseeks', 'Notificações ativadas! Olhe para mim!', 'cyan', '🔔');
+        speakMeeseeks('Olá, eu sou o Sr. Meeseeks, olhe para mim!', 1);
+      });
+      document.getElementById('btn-test-meeseeks-voice').addEventListener('click', () => {
+        speakMeeseeks(getActiveDim().meeseeksComment, 1);
+        sendToast('Sr. Meeseeks', getActiveDim().meeseeksComment, 'cyan', '🗣️');
+      });
+
+      // Modal close
+      document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+      document.getElementById('app-modal').addEventListener('click', e => { if (e.target.id === 'app-modal') closeModal(); });
+
+      // Bottom Nav & Garage Sub-tabs
+      document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.querySelectorAll('.gsub-btn').forEach(b => b.addEventListener('click', () => switchGarageSub(b.dataset.gsub)));
+
+      // Scanner events
+      const handlePhotoSelect = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          selectedPhotoDataUrl = await compressPhoto(file);
+          const img = document.getElementById('scanner-preview-img');
+          img.src = selectedPhotoDataUrl; img.classList.remove('hidden');
+          document.getElementById('scanner-preview-placeholder').classList.add('hidden');
+          executeScan();
+        } catch (err) { sendToast('Erro na Foto', 'Não foi possível ler essa imagem.', 'danger', '⚠️'); }
+      };
+      document.getElementById('input-camera').addEventListener('change', handlePhotoSelect);
+      document.getElementById('input-gallery').addEventListener('change', handlePhotoSelect);
+      document.getElementById('btn-run-scan').addEventListener('click', () => executeScan());
+      document.getElementById('btn-demo-scan').addEventListener('click', () => {
+        const demos = [
+          { name: 'Gato Siamês', cat: 'cat' }, { name: 'Cachorro Retriever', cat: 'dog' },
+          { name: 'Caneca de Café', cat: 'food' }, { name: 'Controle Gamer', cat: 'tech' },
+          { name: 'Máscara Misteriosa', cat: 'artifact' }, { name: 'Carro Esportivo', cat: 'vehicle' }
+        ];
+        executeScan(demos[Math.floor(Math.random() * demos.length)]);
+      });
+      document.getElementById('search-encyclopedia').addEventListener('input', renderEncyclopedia);
+      document.getElementById('filter-rarity').addEventListener('change', renderEncyclopedia);
+      document.getElementById('filter-dim').addEventListener('change', renderEncyclopedia);
+
+      // Meeseeks events
+      document.querySelectorAll('.time-preset').forEach(b => b.addEventListener('click', () => {
+        selectedPresetMin = parseInt(b.dataset.min, 10);
+        document.getElementById('input-custom-min').value = '';
+        document.querySelectorAll('.time-preset').forEach(x => {
+          const on = x === b;
+          x.className = `time-preset px-2.5 py-1.5 rounded-lg border text-xs ${on ? 'bg-meeseeks text-space border-meeseeks font-black' : 'bg-slate-800 border-slate-700 font-bold text-slate-300'}`;
+        });
+      }));
+      document.getElementById('form-meeseeks').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('input-task-title').value.trim();
+        if (!title) return;
+        const custom = parseInt(document.getElementById('input-custom-min').value, 10);
+        const limitMin = custom > 0 ? custom : selectedPresetMin;
+        appState.meeseeksTasks.unshift({ id: 't_' + Date.now(), title, limitMin, createdAt: Date.now(), extraElapsedSec: 0 });
+        saveState();
+        document.getElementById('input-task-title').value = '';
+        playSFX('portal');
+        speakMeeseeks('Olá, eu sou o Sr. Meeseeks, olhe para mim!', 1);
+        renderMeeseeksList();
+      });
+      setInterval(() => { if (appState.activeTab === 'meeseeks' && appState.meeseeksTasks.length) renderMeeseeksList(); }, 1000);
+
+      // Portal Map events
+      portalCanvas = document.getElementById('portal-canvas');
+      portalCtx = portalCanvas.getContext('2d');
+      revealFogAt(playerWorld.x, playerWorld.y);
+      ensureRiftsCount();
+      updatePortalHUD();
+
+      const moveByScreenPoint = (clientX, clientY) => {
+        if (mapMode !== 'sim') return;
+        const r = portalCanvas.getBoundingClientRect();
+        const sx = clientX - r.left, sy = clientY - r.top;
+        targetWorld = {
+          x: Math.max(30, Math.min(WORLD_SIZE-30, playerWorld.x + (sx - r.width/2)/cameraZoom)),
+          y: Math.max(30, Math.min(WORLD_SIZE-30, playerWorld.y + (sy - r.height/2)/cameraZoom))
+        };
+      };
+      portalCanvas.addEventListener('click', e => moveByScreenPoint(e.clientX, e.clientY));
+      portalCanvas.addEventListener('touchstart', e => { if (e.touches[0]) moveByScreenPoint(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+
+      document.querySelectorAll('.dpad-btn').forEach(b => b.addEventListener('click', () => {
+        if (mapMode !== 'sim') return;
+        const step = 48; targetWorld = null;
+        if (b.dataset.dir === 'up') playerWorld.y = Math.max(30, playerWorld.y - step);
+        if (b.dataset.dir === 'down') playerWorld.y = Math.min(WORLD_SIZE-30, playerWorld.y + step);
+        if (b.dataset.dir === 'left') playerWorld.x = Math.max(30, playerWorld.x - step);
+        if (b.dataset.dir === 'right') playerWorld.x = Math.min(WORLD_SIZE-30, playerWorld.x + step);
+        revealFogAt(playerWorld.x, playerWorld.y); checkRiftCollisions(); updatePortalHUD();
+      }));
+
+      document.getElementById('btn-toggle-fullscreen').addEventListener('click', toggleFullscreenMap);
+      document.getElementById('btn-zoom-in').addEventListener('click', () => { cameraZoom = Math.min(2.0, +(cameraZoom + 0.2).toFixed(1)); document.getElementById('zoom-label').textContent = `${cameraZoom.toFixed(1)}x`; });
+      document.getElementById('btn-zoom-out').addEventListener('click', () => { cameraZoom = Math.max(0.6, +(cameraZoom - 0.2).toFixed(1)); document.getElementById('zoom-label').textContent = `${cameraZoom.toFixed(1)}x`; });
+      document.getElementById('btn-radar-pulse').addEventListener('click', () => { playSFX('scan'); radarPulseUntil = Date.now() + 3500; });
+      document.getElementById('btn-track-char').addEventListener('click', spawnNearbyCharRift);
+      document.getElementById('btn-mode-sim').addEventListener('click', () => setMapMode('sim'));
+      document.getElementById('btn-mode-gps').addEventListener('click', () => setMapMode('gps'));
+      window.addEventListener('resize', resizePortalCanvas);
+
+      // Garage & Arena events
+      document.getElementById('btn-fuse-cards').addEventListener('click', fuseSelectedCards);
+      document.getElementById('btn-forge-relics').addEventListener('click', forgeRelics);
+      document.getElementById('btn-auto-deck').addEventListener('click', autoPickDeck);
+      document.getElementById('btn-quick-battle').addEventListener('click', startQuickBattle);
+      document.getElementById('btn-flee-battle').addEventListener('click', () => {
+        battleState = null;
+        document.getElementById('arena-battle').classList.add('hidden');
+        document.getElementById('arena-lobby').classList.remove('hidden');
+      });
+      document.getElementById('btn-act-attack').addEventListener('click', () => playerBattleAction('attack'));
+      document.getElementById('btn-act-shield').addEventListener('click', () => playerBattleAction('shield'));
+      document.getElementById('btn-act-ultimate').addEventListener('click', () => playerBattleAction('ultimate'));
+      document.getElementById('btn-act-partner').addEventListener('click', () => playerBattleAction('partner'));
+      document.getElementById('btn-act-swap').addEventListener('click', () => playerBattleAction('swap'));
+
+      switchTab(appState.activeTab || 'scanner');
+      requestAnimationFrame(portalLoop);
+    };
+  </script>
+</body>
+</html>
